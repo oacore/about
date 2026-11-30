@@ -19,7 +19,7 @@ const ROUTE_ALIASES: Record<string, string> = {
   'services/search': '/search',
   support: '/services/support',
   'services-sparqlendpoint': '/services/sparqlendpoint',
-  'register-data-provider': '/data-providers?query=&size=10&action=add#add-new-data-provider',
+  'register-data-provider': '/data-providers?q=&size=10&action=ADD#add-new-data-provider',
   'benefits-of-joining': '/benefits',
   blog: 'https://blog.core.ac.uk',
 }

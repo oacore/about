@@ -63,8 +63,20 @@ export const resolveHref = (url: string): string => {
 
 export const toImageUrl = (path: string): string => toContentAssetUrl(path)
 
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]'])
+
+// Search is served by the search app on the same host (the gateway routes /search there),
+// so in the browser it stays on the current origin: stage searches stage, prod searches prod.
+// A local about has no search app behind it, so it falls back to SITE_BASE_URL.
+const getSearchOrigin = (): string => {
+  if (typeof window !== 'undefined' && !LOCAL_HOSTS.has(window.location.hostname)) {
+    return window.location.origin
+  }
+  return SITE_BASE_URL
+}
+
 export const getSearchUrl = (query: string): string => {
-  const searchUrl = new URL('/search', SITE_BASE_URL)
+  const searchUrl = new URL('/search', getSearchOrigin())
   searchUrl.searchParams.set('q', query)
   return searchUrl.toString()
 }

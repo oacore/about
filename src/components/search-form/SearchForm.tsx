@@ -2,7 +2,7 @@
 
 import { SearchOutlined } from '@ant-design/icons'
 import { Button, Input } from 'antd'
-import { useId, useState, type FormEvent } from 'react'
+import { useEffect, useId, useState, type FormEvent } from 'react'
 
 import { getSearchUrl } from '@utils/resolveHref'
 
@@ -17,6 +17,16 @@ export type SearchFormProps = {
 const SearchForm = ({ placeholder, value, onValueChange }: SearchFormProps) => {
   const inputId = useId()
   const [isLoading, setIsLoading] = useState(false)
+
+  // Back from search can restore this page from the back/forward cache with the
+  // form still loading; re-enable it then
+  useEffect(() => {
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) setIsLoading(false)
+    }
+    window.addEventListener('pageshow', handlePageShow)
+    return () => window.removeEventListener('pageshow', handlePageShow)
+  }, [])
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
