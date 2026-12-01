@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation'
 import HowItWorksSection from '@components/HowItWorksSection'
 import Markdown from '@components/Markdown/Markdown'
 import MembershipTable from '@features/membership/MembershipTable'
-import { useTable } from '@features/membership/hooks/useTable'
+import { COMPARISON_TABLE_ID, useTable } from '@features/membership/hooks/useTable'
 import type { MembershipComparisonTable } from '@features/membership/types'
 
 import styles from './styles.module.css'
@@ -46,7 +46,8 @@ const MembershipDetailsTable = ({ data, howItWorksOption }: MembershipDetailsTab
   const showHowItWorks = howItWorksOption || !isMembershipSubPage
 
   return (
-    <Section id={howItWorksOption ? 'documentation' : 'comparison-table'}>
+    // `#documentation`: the membership page's header link to this section
+    <Section id={howItWorksOption ? 'documentation' : undefined}>
       {showHowItWorks && data.howItWorks ? (
         <HowItWorksSection
           data={data.howItWorks}
@@ -80,7 +81,8 @@ const MembershipDetailsTable = ({ data, howItWorksOption }: MembershipDetailsTab
         </div>
       ) : null}
 
-      <div ref={tableRef}>
+      {/* Opened by the button or a #comparison-table link */}
+      <div className={styles.comparisonAnchor} id={COMPARISON_TABLE_ID} ref={tableRef}>
         {visibleTable ? (
           <MembershipTable
             className={styles.comparisonTable}

@@ -38,19 +38,6 @@
   min-width: 0;
 }
 
-.sectionWrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-}
-
-.headerImage {
-  display: block;
-  height: auto;
-  max-width: 100%;
-}
-
 .card {
   margin-bottom: 1rem;
   width: 100%;

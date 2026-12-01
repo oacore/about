@@ -991,3 +991,32 @@
 .ant-table-wrapper .ant-table-cell {
   padding: 0;
 }
+
+/* #comparison-table: stops below the sticky site header (51px) when scrolled to */
+.comparisonAnchor {
+  scroll-margin-top: 67px;
+}
+
+/*
+ * Features' details and comparison table, as on the old site: the feature cell has no padding
+ * (grey title band across the whole cell), tick cells 14px 16px, 16px text. antd's own cell rules
+ * are more specific, hence !important.
+ */
+.detailsTable :global(.ant-table-tbody > tr > td) {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.detailsTable :global(.ant-table-tbody > tr > td).cellDetailsFirst {
+  padding: 0 !important;
+}
+
+.detailsTable :global(.ant-table-tbody > tr > td).cell {
+  padding: 14px 16px !important;
+}
+
+.detailsTable .cellTitle p,
+.detailsTable .cellDescription p {
+  color: inherit;
+  line-height: 24px;
+}

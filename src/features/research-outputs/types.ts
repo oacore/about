@@ -5,18 +5,12 @@ export type ResearchOutputsNavLink = {
 
 export type ResearchOutputsHeaderLinks = {
   content?: ResearchOutputsNavLink[]
-  more?: string
-  moreAction?: {
-    title?: string
-    link?: string
-  }
 }
 
 export type ResearchOutputsHeaderInner = {
   id?: string
   title?: string
   description?: string
-  image?: string
   links?: ResearchOutputsHeaderLinks
 }
 
@@ -57,14 +51,6 @@ export type ResearchOutputsSectionsDocument = {
   sections?: ResearchOutputsSection[]
 }
 
-export type ResearchOutputsFooterDocument = {
-  footer?: string
-  action?: {
-    text?: string
-    href?: string
-  }
-}
-
 export type ResearchOutputsMeta = {
   id?: string
   title?: string
@@ -74,6 +60,5 @@ export type ResearchOutputsMeta = {
 export type ResearchOutputsPageData = {
   header?: ResearchOutputsHeaderDocument
   sections?: ResearchOutputsSectionsDocument
-  footer?: ResearchOutputsFooterDocument
   meta?: ResearchOutputsMeta
 }

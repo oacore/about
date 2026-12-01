@@ -223,10 +223,12 @@ const ComparisonTable = ({
       <div className={styles.titleBorder} />
       <Table<ComparisonRow>
         bordered
-        className={styles.membershipTable}
+        className={joinClasses(styles.membershipTable, styles.detailsTable)}
         columns={columns}
         dataSource={dataSource}
         pagination={false}
+        // The old comparison table had no row highlight
+        rowHoverable={false}
         scroll={{ x: 'max-content' }}
       />
     </div>

@@ -58,7 +58,7 @@ const SearchForm = ({ placeholder, value, onValueChange }: SearchFormProps) => {
         size="large"
         value={value}
       />
-      <Button disabled={!value.trim()} htmlType="submit" loading={isLoading} type="primary">
+      <Button htmlType="submit" loading={isLoading} type="primary">
         Search
       </Button>
     </form>
