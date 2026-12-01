@@ -27,18 +27,19 @@ const AboutPage = ({ data }: AboutPageProps) => {
   const pageTitle = data.meta?.headline || data.core?.title || 'About CORE'
   const howItWorksBody = patchStats(data.howItWorks?.body, data.statistics)
 
+  // Section links: short labels, in page order
   const navLinks = [
-    { href: 'mission', title: data.mission?.shortTitle ?? data.core?.title },
-    { href: 'characteristics', title: data.characteristics?.shortTitle ?? data.characteristics?.title },
-    { href: 'fair', title: data.fair?.shortTitle ?? data.fair?.title },
-    { href: 'how-it-works', title: data.howItWorks?.shortTitle ?? data.howItWorks?.title },
-    { href: 'communities', title: data.communities?.shortTitle ?? data.communities?.title },
-    { href: 'services', title: data.services?.shortTitle ?? data.services?.title },
-    { href: 'research-outputs', title: data.research?.shortTitle ?? data.research?.title },
-    { href: 'team', title: data.team?.shortTitle ?? data.team?.title },
-    { href: 'resources', title: data.resources?.shortTitle ?? data.resources?.title },
-    { href: 'contact', title: data.contacts.shortTitle ?? data.contacts.title },
-  ].flatMap((link) => (link.title ? [{ href: link.href, title: link.title }] : []))
+    { href: 'mission', title: 'Mission' },
+    { href: 'characteristics', title: 'Distinctive Characteristics' },
+    { href: 'ref', title: 'REF2029' },
+    { href: 'how-it-works', title: 'How it works' },
+    { href: 'communities', title: 'Governance' },
+    { href: 'services', title: 'Services' },
+    { href: 'research-outputs', title: 'Research' },
+    { href: 'team', title: 'Team' },
+    { href: 'resources', title: 'Resources' },
+    { href: 'contact', title: 'Contacts' },
+  ]
 
   return (
     <Layout>
@@ -83,7 +84,7 @@ const AboutPage = ({ data }: AboutPageProps) => {
           href: getRelatedActionHref(data.fair, RELATED_HREFS.fair),
         }}
         data={data.fair}
-        id="fair"
+        id="ref"
       />
 
       <Section>

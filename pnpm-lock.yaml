@@ -18,8 +18,8 @@ importers:
         specifier: ^1.0.3
         version: 1.0.3(antd@5.27.6(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(react-dom@19.1.1(react@19.1.1))(react@19.1.1)
       '@core/core-ui':
-        specifier: npm:@oacore/core-ui@^2.0.26
-        version: '@oacore/core-ui@2.0.26(@ant-design/icons@5.6.1(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(@types/react@19.1.9)(antd@5.27.6(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(leaflet.markercluster@1.5.3(leaflet@1.9.4))(leaflet@1.9.4)(react-dom@19.1.1(react@19.1.1))(react@19.1.1)'
+        specifier: npm:@oacore/core-ui@^2.0.27
+        version: '@oacore/core-ui@2.0.27(@ant-design/icons@5.6.1(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(@types/react@19.1.9)(antd@5.27.6(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(leaflet.markercluster@1.5.3(leaflet@1.9.4))(leaflet@1.9.4)(react-dom@19.1.1(react@19.1.1))(react@19.1.1)'
       '@octokit/rest':
         specifier: ^22.0.1
         version: 22.0.1
@@ -579,8 +579,8 @@ packages:
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
 
-  '@oacore/core-ui@2.0.26':
-    resolution: {integrity: sha512-D3FCSdfqoxT2ekBAVWEPBLhnBgyTpK925AsKxGP+98plbrTOIzFodqtjaGEtl4nKGvRhGP3SeTuH+xgbqDzXmA==, tarball: https://npm.pkg.github.com/download/@oacore/core-ui/2.0.26/d622cd7e507ae8eeb80299b54329719212ee3dbb}
+  '@oacore/core-ui@2.0.27':
+    resolution: {integrity: sha512-G65fDhGNclBjS35QFfZC/IAEtOaZzuUasRpeahsf9XtYxALa1oYgmFALWjYGm/O1Yg3nJLqfPl7nAMg0SKFXzw==, tarball: https://npm.pkg.github.com/download/@oacore/core-ui/2.0.27/0d88820daa7020a35876b1626b3ddfc2cae43fb8}
     engines: {node: '>=24.14.0', pnpm: '>=10'}
     peerDependencies:
       '@ant-design/icons': ^5.6.1 || ^6.0.0
@@ -3689,7 +3689,7 @@ snapshots:
 
   '@nolyfill/is-core-module@1.0.39': {}
 
-  '@oacore/core-ui@2.0.26(@ant-design/icons@5.6.1(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(@types/react@19.1.9)(antd@5.27.6(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(leaflet.markercluster@1.5.3(leaflet@1.9.4))(leaflet@1.9.4)(react-dom@19.1.1(react@19.1.1))(react@19.1.1)':
+  '@oacore/core-ui@2.0.27(@ant-design/icons@5.6.1(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(@types/react@19.1.9)(antd@5.27.6(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(leaflet.markercluster@1.5.3(leaflet@1.9.4))(leaflet@1.9.4)(react-dom@19.1.1(react@19.1.1))(react@19.1.1)':
     dependencies:
       '@ant-design/icons': 5.6.1(react-dom@19.1.1(react@19.1.1))(react@19.1.1)
       antd: 5.27.6(react-dom@19.1.1(react@19.1.1))(react@19.1.1)

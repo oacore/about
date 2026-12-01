@@ -137,6 +137,7 @@ const SupportersPage = ({ data, members }: SupportersPageProps) => {
       <div className={styles.tableWrapper}>
         <MembershipTable
           members={members}
+          showTotal
           sortByName
           title={supporters?.supporters?.title}
           type="members"

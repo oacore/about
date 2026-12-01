@@ -55,6 +55,8 @@ type MembersListTableProps = {
   className?: string
   /** Plain A–Z order (supporters page) instead of grouping by membership type */
   sortByName?: boolean
+  /** Show the number of members next to the title, e.g. "Membership List (123)" (supporters page) */
+  showTotal?: boolean
 }
 
 type MembershipTableProps =
@@ -402,7 +404,13 @@ const MemberLogo = ({ repoId }: { repoId: number | number[] }) => {
   )
 }
 
-const MembersListTable = ({ title, members, className, sortByName = false }: MembersListTableProps) => {
+const MembersListTable = ({
+  title,
+  members,
+  className,
+  sortByName = false,
+  showTotal = false,
+}: MembersListTableProps) => {
   const [searchValue, setSearchValue] = useState('')
   const [displayedItems, setDisplayedItems] = useState(INITIAL_DISPLAY_COUNT)
 
@@ -513,7 +521,12 @@ const MembersListTable = ({ title, members, className, sortByName = false }: Mem
 
   return (
     <Section className={joinClasses(styles.supporters, className)} id="membership-list">
-      {title ? <h3 className={styles.pageTitle}>{title}</h3> : null}
+      {title ? (
+        <h3 className={styles.pageTitle}>
+          {title}
+          {showTotal ? ` (${members.length})` : null}
+        </h3>
+      ) : null}
       <form>
         <Input
           aria-label="Find Organisation"
@@ -585,6 +598,7 @@ const MembershipTable = (props: MembershipTableProps) => {
     <MembersListTable
       className={props.className}
       members={props.members}
+      showTotal={props.showTotal}
       sortByName={props.sortByName}
       title={props.title}
     />
