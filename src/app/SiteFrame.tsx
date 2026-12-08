@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Suspense, type ReactNode } from 'react'
 
-import { siteConfig } from '@config/site'
 import { useAnalytics } from '@hooks/useAnalytics'
 import { getSearchUrl } from '@utils/resolveHref'
 
@@ -18,7 +17,7 @@ type SiteFrameProps = {
 }
 
 const Analytics = () => {
-  useAnalytics({ title: siteConfig.name })
+  useAnalytics()
 
   return null
 }
