@@ -7,11 +7,18 @@ import type { Country } from '@features/registration/types'
 type CountrySelectProps = {
   countries: Country[]
   id?: string
+  placeholder?: string
   value?: string
   onChange?: (value: string) => void
 }
 
-const CountrySelect = ({ countries, id, value, onChange }: CountrySelectProps) => (
+const CountrySelect = ({
+  countries,
+  id,
+  placeholder = 'e.g. United Kingdom',
+  value,
+  onChange,
+}: CountrySelectProps) => (
   <Select
     aria-label="Country"
     id={id}
@@ -21,7 +28,7 @@ const CountrySelect = ({ countries, id, value, onChange }: CountrySelectProps) =
       value: country.code,
       label: country.name,
     }))}
-    placeholder="e.g. United Kingdom"
+    placeholder={placeholder}
     showSearch
     value={value}
   />

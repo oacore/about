@@ -1,0 +1,406 @@
+/* ---------- split layout ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 33%) 1fr;
+  min-height: calc(100vh - 64px);
+  background: var(--color-bg-container, #fff);
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 80px 64px 112px;
+  color: var(--color-text-white, #fff);
+  background: var(--color-primary, #b75400);
+}
+
+.asideTop,
+.asideBottom {
+  display: flex;
+  flex-direction: column;
+}
+
+.asideKicker {
+  color: var(--color-text-white, #fff);
+  font-size: var(--font-size-sm, 12px);
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.asideTitle {
+  margin: 82px 0 0;
+  color: var(--color-text-white, #fff);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.asideDescription {
+  margin-bottom: 24px;
+  color: var(--color-text-white, #fff);
+  font-size: var(--font-size-lg, 16px);
+  line-height: 22px;
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0 0 40px;
+  padding: 0;
+  list-style: none;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.featureIcon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--color-bg-container, #fff);
+  border-radius: var(--border-radius-xs, 2px);
+}
+
+.featureBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.featureTitle {
+  font-size: var(--font-size-lg, 16px);
+  line-height: 20px;
+}
+
+.featureText {
+  font-size: var(--font-size-sm, 12px);
+  line-height: 16px;
+}
+
+.asideLink,
+.asideLink:hover,
+.asideLink:active {
+  color: var(--color-text-white, #fff);
+  font-size: var(--font-size-md, 14px);
+  text-decoration: none;
+}
+
+.asideLink:hover {
+  text-decoration: underline;
+}
+
+/* ---------- card ---------- */
+
+.content {
+  padding: 64px 96px;
+}
+
+.card {
+  max-width: 786px;
+  padding: 32px 32px 40px;
+  background: var(--color-bg-container, #fff);
+  border: 1px solid var(--color-border, #e0e0e0);
+  border-radius: var(--border-radius-xs, 2px);
+}
+
+.kicker {
+  margin-bottom: 24px;
+  color: var(--color-primary, #b75400);
+  font-size: var(--font-size-sm, 12px);
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 24px;
+  color: var(--color-text-secondary, #212121);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.description,
+.hint,
+.footnote,
+.note {
+  color: var(--color-text-primary, #616161);
+  font-size: var(--font-size-md, 14px);
+  line-height: 20px;
+}
+
+.description {
+  margin-bottom: 20px;
+}
+
+.body {
+  margin-bottom: 20px;
+  color: var(--color-text-secondary, #212121);
+  font-size: var(--font-size-lg, 16px);
+  line-height: 22px;
+}
+
+.verified {
+  margin-bottom: 20px;
+  color: var(--success-dark, #5a9216);
+  font-size: var(--font-size-md, 14px);
+  line-height: 20px;
+}
+
+.hint {
+  margin-bottom: 24px;
+  font-size: var(--font-size-sm, 12px);
+  line-height: 16px;
+}
+
+.note {
+  margin: 24px 0;
+}
+
+.footnote {
+  margin-top: 24px;
+}
+
+/* ---------- form ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Outlined field with the label resting on the top border (design: always floated, primary border) */
+.form .field:global(.ant-form-item) {
+  margin-bottom: 20px;
+}
+
+/* antd drops the item margin while a message shows; keep room for the next floating label */
+.form .field:global(.ant-form-item.ant-form-item-with-help) {
+  margin-bottom: 16px;
+}
+
+.form .field :global(.ant-form-item-margin-offset) {
+  display: none;
+}
+
+.form .field :global(.ant-form-item-row) {
+  display: block;
+  position: relative;
+}
+
+.form .field :global(.ant-form-item-label) {
+  position: absolute;
+  top: -8px;
+  left: 12px;
+  z-index: 2;
+  max-width: calc(100% - 24px);
+  padding: 0;
+  overflow: hidden;
+  line-height: 16px;
+  pointer-events: none;
+}
+
+.form .field :global(.ant-form-item-label > label) {
+  height: auto;
+  padding: 0 4px;
+  color: var(--color-primary, #b75400);
+  font-size: var(--font-size-sm, 12px);
+  white-space: nowrap;
+  background: var(--color-bg-container, #fff);
+}
+
+.form .field :global(.ant-form-item-label > label::after) {
+  display: none;
+}
+
+.form .field :global(.ant-input),
+.form .field :global(.ant-input-affix-wrapper),
+.form .field :global(.ant-select .ant-select-selector) {
+  min-height: 48px;
+  color: var(--color-text-secondary, #212121);
+  font-size: var(--font-size-md, 14px);
+  border: 1px solid var(--color-primary, #b75400);
+  border-radius: var(--border-radius-xs, 2px);
+  box-shadow: none;
+}
+
+.form .field :global(.ant-input) {
+  padding: 12px 15px;
+}
+
+.form .field :global(.ant-input-affix-wrapper) {
+  padding: 0 12px 0 15px;
+}
+
+.form .field :global(.ant-input-affix-wrapper .ant-input) {
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+}
+
+.form .field :global(.ant-input-password-icon) {
+  color: var(--color-text-primary, #616161);
+  font-size: 22px;
+}
+
+.form .field :global(.ant-select) {
+  width: 100%;
+  height: auto;
+  min-height: 48px;
+}
+
+.form .field :global(.ant-select .ant-select-selector) {
+  border-color: var(--color-primary, #b75400) !important;
+  box-shadow: none !important;
+}
+
+.form .field :global(.ant-select .ant-select-selector) {
+  display: flex;
+  align-items: center;
+  padding-inline: 15px;
+}
+
+.form .field :global(.ant-select .ant-select-arrow) {
+  display: none;
+}
+
+.form .field:global(.ant-form-item-has-error) :global(.ant-input),
+.form .field:global(.ant-form-item-has-error) :global(.ant-input-affix-wrapper),
+.form .field:global(.ant-form-item-has-error) :global(.ant-select-selector) {
+  border-color: var(--color-danger, #c62828) !important;
+}
+
+.form .field:global(.ant-form-item-has-error) :global(.ant-form-item-label > label) {
+  color: var(--color-danger, #c62828);
+}
+
+.form .field :global(.ant-form-item-explain),
+.form .consent :global(.ant-form-item-explain) {
+  margin-top: 4px;
+  color: var(--color-danger, #c62828);
+  font-size: var(--font-size-sm, 12px);
+  line-height: 16px;
+}
+
+/* ---------- consents ---------- */
+
+.consents {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  background: #fafafa;
+}
+
+.form .consent:global(.ant-form-item) {
+  margin: 0;
+}
+
+.consent :global(.ant-checkbox-wrapper) {
+  align-items: center;
+  color: var(--color-text-secondary, #212121);
+  font-size: var(--font-size-md, 14px);
+}
+
+.consent :global(.ant-checkbox .ant-checkbox-inner) {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-text-primary, #616161);
+  border-radius: var(--border-radius-xs, 2px);
+}
+
+.consent :global(.ant-checkbox.ant-checkbox-checked .ant-checkbox-inner) {
+  border-color: var(--color-primary, #b75400);
+}
+
+.consentLabel {
+  font-size: var(--font-size-md, 14px);
+}
+
+.consentLabel p {
+  color: var(--color-text-secondary, #212121);
+}
+
+/* ---------- actions ---------- */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.submit:global(.ant-btn) {
+  align-self: flex-start;
+  height: 32px;
+  box-shadow: var(--elevation-02);
+}
+
+.textButton:global(.ant-btn) {
+  height: 32px;
+  color: var(--color-primary, #b75400);
+  font-weight: 500;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1200px) {
+  .aside {
+    padding: 56px 40px 64px;
+  }
+
+  .content {
+    padding: 48px 40px;
+  }
+}
+
+@media (max-width: 992px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .aside {
+    padding: 40px 24px;
+  }
+
+  .asideTitle {
+    margin-top: 24px;
+    font-size: 32px;
+  }
+
+  /* Form first on small screens; the brand panel follows it */
+  .content {
+    order: -1;
+    padding: 32px 16px 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 24px 16px 32px;
+  }
+
+  .title {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .fieldRow {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
