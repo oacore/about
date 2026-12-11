@@ -40,6 +40,14 @@ type ComparisonTableProps = {
   textData: MembershipComparisonTable
   className?: string
   headerAlignment?: boolean
+  /** Prefix each row title with its position (01, 02, …) */
+  numbered?: boolean
+  /** Clamp row descriptions to two lines with a "show more" toggle */
+  expandable?: boolean
+}
+
+type FeatureCellOptions = Pick<ComparisonTableProps, 'numbered' | 'expandable'> & {
+  index: number
 }
 
 type PricesTableProps = {
@@ -96,17 +104,47 @@ const Price = ({
   </Tag>
 )
 
-const renderFeatureCell = (row: MembershipComparisonTable['rows'][number]) => (
+const ExpandableDescription = ({ children }: { children: string }) => {
+  const [expanded, setExpanded] = useState(false)
+
+  return (
+    <div className={styles.cellDescription}>
+      <Markdown className={joinClasses(!expanded && styles.clampedDescription)}>{children}</Markdown>
+      <button
+        aria-expanded={expanded}
+        className={styles.showMore}
+        onClick={() => setExpanded((value) => !value)}
+        type="button"
+      >
+        {expanded ? 'show less' : 'show more'}
+      </button>
+    </div>
+  )
+}
+
+const renderFeatureCell = (
+  row: MembershipComparisonTable['rows'][number],
+  { index, numbered = false, expandable = false }: FeatureCellOptions,
+) => (
   <>
-    <Markdown
-      className={joinClasses(
-        styles.cellTitle,
-        !row.descriptionCardTable && styles.cellPadding,
-      )}
-    >
-      {row.title}
-    </Markdown>
-    {row.descriptionCardTable ? (
+    {numbered ? (
+      <div className={joinClasses(styles.cellTitle, styles.cellTitleNumbered)}>
+        <span className={styles.cellNumber}>{String(index + 1).padStart(2, '0')}</span>
+        <Markdown>{row.title}</Markdown>
+      </div>
+    ) : (
+      <Markdown
+        className={joinClasses(
+          styles.cellTitle,
+          !row.descriptionCardTable && styles.cellPadding,
+        )}
+      >
+        {row.title}
+      </Markdown>
+    )}
+    {row.descriptionCardTable && expandable ? (
+      <ExpandableDescription>{row.descriptionCardTable}</ExpandableDescription>
+    ) : row.descriptionCardTable ? (
       row.id === 23 ? (
         <div className={styles.cellRedirect}>
           Aligning with established metadata practices is key for the interoperability of your
@@ -180,6 +218,8 @@ const ComparisonTable = ({
   textData,
   className,
   headerAlignment = false,
+  numbered = false,
+  expandable = false,
 }: ComparisonTableProps) => {
   const planHeaders = textData.headers.slice(1)
   const featureHeader = textData.headers[0]
@@ -200,7 +240,7 @@ const ComparisonTable = ({
           !row.descriptionCardTable && styles.cellBackGround,
         ),
       }),
-      render: (_, row) => renderFeatureCell(row),
+      render: (_, row, index) => renderFeatureCell(row, { index, numbered, expandable }),
     },
     ...planHeaders.map((header) => ({
       title: renderComparisonHeaderTitle(header),
@@ -383,8 +423,12 @@ const PricesTable = ({
   )
 }
 
-const MemberLogo = ({ repoId }: { repoId: number | number[] }) => {
-  const logoUrl = `https://api.core.ac.uk/data-providers/${resolveRepoId(repoId)}/logo`
+/** Without a `repoId` (e.g. placeholder data) the placeholder image is shown */
+export const MemberLogo = ({ repoId }: { repoId?: number | number[] }) => {
+  const logoUrl =
+    repoId == null
+      ? imagePlaceholder.src
+      : `https://api.core.ac.uk/data-providers/${resolveRepoId(repoId)}/logo`
   const [src, setSrc] = useState(logoUrl)
 
   const showPlaceholder = () => setSrc(imagePlaceholder.src)
@@ -577,7 +621,9 @@ const MembershipTable = (props: MembershipTableProps) => {
     return (
       <ComparisonTable
         className={props.className}
+        expandable={props.expandable}
         headerAlignment={props.headerAlignment}
+        numbered={props.numbered}
         textData={props.textData}
       />
     )

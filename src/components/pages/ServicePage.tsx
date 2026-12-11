@@ -1,7 +1,7 @@
 'use client'
 
 import { Collapsed, Layout, PageNav, Section, VideoModal } from '@core/core-ui'
-import { Button, Form, Input, Tooltip } from 'antd'
+import { Button, ConfigProvider, Form, Input, Tooltip } from 'antd'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useCallback, useState } from 'react'
@@ -22,6 +22,8 @@ import {
   ServiceTestimonialCard,
 } from '@components/ServiceSections'
 import RegistrationModals from '@components/pages/components/modal/registration'
+import { CertifiedRepositoriesTable } from '@features/fair-certification'
+import MembershipTable from '@features/membership/MembershipTable'
 import { useRegistrationStore } from '@stores/registration'
 import { patchStats } from '@utils/patchStats'
 
@@ -37,6 +39,15 @@ const resolveButtonType = (variant?: string): 'primary' | 'default' =>
   variant === 'outlined' ? 'default' : 'primary'
 
 const resolveActionHref = (url: string): string => url
+
+const COMPARISON_TABLE_THEME = {
+  components: {
+    Table: {
+      rowHoverBg: 'transparent',
+      borderColor: '#e0e0e0',
+    },
+  },
+} as const
 
 type StatisticBoxProps = {
   title: string
@@ -106,6 +117,10 @@ const ServicePage = ({
   benefits,
   tutorials,
   certificates,
+  fairOverview,
+  comparison,
+  provenExperience,
+  certifiedRepositories,
   applicationProcess,
   howItWorksDescription,
   id,
@@ -238,6 +253,56 @@ const ServicePage = ({
           </Section>
         ) : null}
 
+        {fairOverview ? (
+          <Section className={styles.fairOverview} id="overview">
+            <div className={styles.fairOverviewContent}>
+              <div>
+                <Markdown className={styles.fairOverviewTitle}>
+                  {fairOverview.fairOverview.title}
+                </Markdown>
+                {fairOverview.fairOverview.subtitle ? (
+                  <Markdown className={styles.fairOverviewSubtitle}>
+                    {fairOverview.fairOverview.subtitle}
+                  </Markdown>
+                ) : null}
+              </div>
+              <div>
+                <Markdown className={styles.fairOverviewDescription}>
+                  {fairOverview.fairOverview.description}
+                </Markdown>
+                {fairOverview.fairOverview.highlight ? (
+                  <Markdown className={styles.fairOverviewHighlight}>
+                    {fairOverview.fairOverview.highlight}
+                  </Markdown>
+                ) : null}
+              </div>
+            </div>
+            {fairOverview.fairOverview.items?.length ? (
+              <ul className={styles.fairOverviewItems}>
+                {fairOverview.fairOverview.items.map((item) => (
+                  <li className={styles.fairOverviewItem} key={item.title}>
+                    {item.title}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </Section>
+        ) : null}
+
+        {comparison ? (
+          <ConfigProvider theme={COMPARISON_TABLE_THEME}>
+            <Section id="comparison">
+              <MembershipTable
+                className={styles.comparisonTable}
+                expandable
+                numbered
+                textData={comparison.comparison}
+                type="details"
+              />
+            </Section>
+          </ConfigProvider>
+        ) : null}
+
         {applicationProcess ? (
           <ServiceSteps
             steps={applicationProcess.applicationProcess.steps}
@@ -252,6 +317,32 @@ const ServicePage = ({
             image={contact.image}
             title={contact.title}
           />
+        ) : null}
+
+        {provenExperience ? (
+          <Section className={styles.provenExperience} id="proven-experience">
+            <h3 className={styles.pageTitle}>{provenExperience.provenExperience.title}</h3>
+            {provenExperience.provenExperience.description ? (
+              <Markdown className={styles.provenExperienceText}>
+                {provenExperience.provenExperience.description}
+              </Markdown>
+            ) : null}
+            <div className={joinClasses(styles.statistics, styles.provenExperienceStats)}>
+              {provenExperience.provenExperience.items.map((item) => (
+                <StatisticBox
+                  key={`${item.caption}-${item.count}`}
+                  caption={item.caption}
+                  count={String(item.count)}
+                  title={item.title}
+                />
+              ))}
+            </div>
+            {provenExperience.provenExperience.note ? (
+              <Markdown className={styles.provenExperienceText}>
+                {provenExperience.provenExperience.note}
+              </Markdown>
+            ) : null}
+          </Section>
         ) : null}
 
         {testimonials ? (
@@ -464,6 +555,10 @@ const ServicePage = ({
               </div>
             </div>
           </Section>
+        ) : null}
+
+        {certifiedRepositories ? (
+          <CertifiedRepositoriesTable {...certifiedRepositories.certifiedRepositories} />
         ) : null}
 
         {relatedServices ? (
