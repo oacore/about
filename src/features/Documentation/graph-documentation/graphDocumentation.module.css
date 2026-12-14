@@ -1,5 +1,6 @@
-/* Graph API docs images (in the text and from the Images field): 70% of the column, centred,
-   as on the old about site. Smaller images keep their own size */
+/* Graph API docs images (in the text and from the Images field): at most 70% of the column
+   wide (as on the old about site) and 500px tall, centred, proportions kept. Tall diagrams get
+   narrower instead of filling the screen; smaller images keep their own size */
 .page section[data-doc-section] figure > div {
   width: 100%;
 }
@@ -9,6 +10,8 @@
   width: auto;
   max-width: 70%;
   height: auto;
+  max-height: 500px;
+  object-fit: contain;
   margin-right: auto;
   margin-left: auto;
 }
