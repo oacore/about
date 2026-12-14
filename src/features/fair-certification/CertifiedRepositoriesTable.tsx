@@ -9,12 +9,7 @@ import { type ChangeEvent, useMemo, useState } from 'react'
 
 import { MemberLogo } from '@features/membership/MembershipTable'
 
-import {
-  LEVEL_LABELS,
-  certificatePath,
-  formatCertificateDate,
-  getCertifiedRepositories,
-} from './certifiedRepositories'
+import { LEVEL_LABELS, certificatePath, formatCertificateDate } from './certifiedRepositories'
 import type {
   FairCertificationLevel,
   FairCertifiedRepositoriesSection,
@@ -96,7 +91,12 @@ const columns: ColumnsType<FairCertifiedRepository> = [
     key: 'report',
     render: (_, repository) =>
       repository.reportUrl ? (
-        <a className={styles.tableLink} href={repository.reportUrl}>
+        <a
+          className={styles.tableLink}
+          href={repository.reportUrl}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
           Report
         </a>
       ) : (
@@ -105,13 +105,15 @@ const columns: ColumnsType<FairCertifiedRepository> = [
   },
 ]
 
-type CertifiedRepositoriesTableProps = FairCertifiedRepositoriesSection
+type CertifiedRepositoriesTableProps = FairCertifiedRepositoriesSection & {
+  repositories: FairCertifiedRepository[]
+}
 
 const CertifiedRepositoriesTable = ({
   title,
   searchPlaceholder = 'Find organisation',
+  repositories,
 }: CertifiedRepositoriesTableProps) => {
-  const repositories = getCertifiedRepositories()
   const [query, setQuery] = useState('')
   const [displayed, setDisplayed] = useState(INITIAL_DISPLAY_COUNT)
 

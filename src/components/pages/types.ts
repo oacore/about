@@ -1,4 +1,7 @@
-import type { FairCertifiedRepositoriesSection } from '@features/fair-certification/types'
+import type {
+  FairCertifiedRepositoriesSection,
+  FairCertifiedRepository,
+} from '@features/fair-certification/types'
 import type { MembershipComparisonTable } from '@features/membership/types'
 import type { Country, RegistrationCopy } from '@features/registration/types'
 
@@ -186,6 +189,7 @@ export type ServicePageProps = {
   certifiedRepositories?: {
     certifiedRepositories: FairCertifiedRepositoriesSection
   }
+  fairCertificates?: FairCertifiedRepository[]
   certificates?: {
     certificates: Array<{ title: string; description: string; picture: string }>
   }

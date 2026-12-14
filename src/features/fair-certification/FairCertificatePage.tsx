@@ -4,10 +4,11 @@ import { Layout, Section } from '@core/core-ui'
 import { Breadcrumb } from 'antd'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useSyncExternalStore } from 'react'
 
 import { toContentAssetUrl } from '@/lib/content/assets'
 
-import { LEVEL_LABELS, formatCertificateDate } from './certifiedRepositories'
+import { LEVEL_LABELS, formatCertificateDate, isCertificateExpired } from './certifiedRepositories'
 import type { FairCertificationLevel, FairCertifiedRepository } from './types'
 import bronzeSeal from './assets/seal-bronze.svg'
 import goldSeal from './assets/seal-gold.svg'
@@ -29,6 +30,15 @@ type FairCertificatePageProps = {
   certificateUrl: string
 }
 
+const subscribeToNothing = () => () => {}
+
+const useIsExpired = (repository: FairCertifiedRepository): boolean =>
+  useSyncExternalStore(
+    subscribeToNothing,
+    () => isCertificateExpired(repository),
+    () => repository.status === 'expired',
+  )
+
 const Corner = ({ position }: { position: 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight' }) => (
   <span aria-hidden className={`${styles.corner} ${styles[position]}`}>
     <span className={styles.cornerInner} />
@@ -37,6 +47,7 @@ const Corner = ({ position }: { position: 'topLeft' | 'topRight' | 'bottomLeft' 
 
 const FairCertificatePage = ({ repository, certificateUrl }: FairCertificatePageProps) => {
   const level = LEVEL_LABELS[repository.level]
+  const expired = useIsExpired(repository)
 
   return (
     <Layout>
@@ -57,7 +68,7 @@ const FairCertificatePage = ({ repository, certificateUrl }: FairCertificatePage
 
       <Section className={styles.section} id="certificate">
         <article
-          aria-label={`CORE FAIR Certificate (${level}) for ${repository.repositoryName}`}
+          aria-label={`CORE FAIR Certificate (${level}) for ${repository.repositoryName}${expired ? ', expired' : ''}`}
           className={styles.paper}
         >
           <div className={styles.frame}>
@@ -69,6 +80,7 @@ const FairCertificatePage = ({ repository, certificateUrl }: FairCertificatePage
             <span aria-hidden className={`${styles.edge} ${styles.edgeBottom}`} />
             <span aria-hidden className={`${styles.side} ${styles.sideLeft}`} />
             <span aria-hidden className={`${styles.side} ${styles.sideRight}`} />
+            {expired ? <span className={styles.expired}>Expired</span> : null}
 
             <header className={styles.heading}>
               <h1 className={styles.title}>Certificate</h1>

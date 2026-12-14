@@ -131,6 +131,23 @@
   right: 0;
 }
 
+.expired {
+  position: absolute;
+  z-index: 1;
+  top: 42%;
+  left: 50%;
+  color: rgba(255, 82, 82, 0.28);
+  font-size: 150px;
+  font-weight: 700;
+  padding-left: 0.45em; /* balances the trailing letter-spacing */
+  letter-spacing: 0.45em;
+  line-height: 1;
+  pointer-events: none;
+  text-transform: uppercase;
+  transform: translate(-50%, -50%) rotate(-25deg);
+  white-space: nowrap;
+}
+
 /* The global `p { text-align: start }` rule would otherwise win */
 .heading p,
 .statement,
@@ -263,6 +280,10 @@
   .title,
   .repository {
     font-size: 30px;
+  }
+
+  .expired {
+    font-size: 56px;
   }
 
   .details {

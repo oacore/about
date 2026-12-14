@@ -121,6 +121,7 @@ const ServicePage = ({
   comparison,
   provenExperience,
   certifiedRepositories,
+  fairCertificates = [],
   applicationProcess,
   howItWorksDescription,
   id,
@@ -558,7 +559,10 @@ const ServicePage = ({
         ) : null}
 
         {certifiedRepositories ? (
-          <CertifiedRepositoriesTable {...certifiedRepositories.certifiedRepositories} />
+          <CertifiedRepositoriesTable
+            {...certifiedRepositories.certifiedRepositories}
+            repositories={fairCertificates}
+          />
         ) : null}
 
         {relatedServices ? (

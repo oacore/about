@@ -21,7 +21,6 @@ export type FairCertificationLevel = 'bronze' | 'silver' | 'gold'
 
 export type FairCertifiedRepository = {
   certificateId: string
-  /** CORE data provider id, used for the logo (placeholder logo when missing) */
   repoId?: number
   organisationName: string
   repositoryName: string
@@ -30,6 +29,7 @@ export type FairCertifiedRepository = {
   /** ISO dates (YYYY-MM-DD) */
   issueDate: string
   validUntil: string
+  status?: string
   reportUrl?: string
 }
 
