@@ -12,9 +12,7 @@ export const DOCUMENTATION_SWITCHER_OPTIONS = [
   { title: DATA_PROVIDERS_GUIDE_TITLE, href: DATA_PROVIDERS_GUIDE_HREF },
   { title: MEMBERSHIP_DOCUMENTATION_TITLE, href: MEMBERSHIP_DOCUMENTATION_HREF },
   { title: FAIR_CERTIFICATION_DOCUMENTATION_TITLE, href: FAIR_CERTIFICATION_DOCUMENTATION_HREF },
-  // Graph API documentation is disabled (see src/app/documentation/graph-documentation/page.tsx).
-  // Uncomment together with that route when it is ready to go live.
-  // { title: GRAPH_DOCUMENTATION_TITLE, href: GRAPH_DOCUMENTATION_HREF },
+  { title: GRAPH_DOCUMENTATION_TITLE, href: GRAPH_DOCUMENTATION_HREF },
 ] as const
 
 export const DOCUMENTATION_SWITCHER_TITLES = DOCUMENTATION_SWITCHER_OPTIONS.map(
