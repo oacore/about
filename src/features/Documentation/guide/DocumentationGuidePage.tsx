@@ -6,16 +6,19 @@ import {
 } from '@core/core-ui'
 import { usePathname, useRouter } from 'next/navigation'
 
-import Markdown from '@components/Markdown/Markdown'
+import Markdown, { GfmMarkdown } from '@components/Markdown/Markdown'
 
 import { DOCUMENTATION_SWITCHER_OPTIONS, DOCUMENTATION_SWITCHER_TITLES } from './constants'
 
 export type DocumentationGuidePageProps = Omit<
   CoreDocumentationGuidePageProps,
   'switcher' | 'markdownComponent'
->
+> & {
+  // Render section text as GitHub Flavored Markdown (the Graph API docs use tables)
+  gfm?: boolean
+}
 
-const DocumentationGuidePage = (props: DocumentationGuidePageProps) => {
+const DocumentationGuidePage = ({ gfm = false, ...props }: DocumentationGuidePageProps) => {
   const router = useRouter()
   const pathname = usePathname()
 
@@ -33,7 +36,7 @@ const DocumentationGuidePage = (props: DocumentationGuidePageProps) => {
   return (
     <CoreDocumentationGuidePage
       {...props}
-      markdownComponent={Markdown}
+      markdownComponent={gfm ? GfmMarkdown : Markdown}
       switcher={switcher}
     />
   )
