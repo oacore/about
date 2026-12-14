@@ -1924,10 +1924,21 @@ collections:
                   - name: file
                     widget: image
                     label: File
+              - name: note
+                widget: markdown
+                label: Note
+                required: false
+                hint: >
+                  Highlighted note shown above the description, with a light
+                  yellow background. For a yellow note further down the text,
+                  use the quote button in the Description editor.
               - name: descriptionAbout
                 widget: markdown
                 label: Description
                 required: false
+                hint: >
+                  Quotes (the quote button, or > in markdown) show as yellow
+                  notes.
               - name: subTitle
                 widget: string
                 label: subTitle

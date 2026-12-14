@@ -14,12 +14,14 @@ export type MarkdownProps = {
   // GitHub Flavored Markdown (tables, strikethrough, bare-URL autolinks). Opt-in: autolinking
   // would change existing pages (e.g. URLs inside the Data Provider's Guide XML examples)
   gfm?: boolean
+  // Show quotes (> in markdown, the quote button in Netlify CMS) as yellow notes
+  quoteNotes?: boolean
 }
 
 const resolveHref = (href?: string): string | undefined =>
   href ? resolveRouteAlias(href) : href
 
-const Markdown = ({ children = '', className, gfm = false }: MarkdownProps) => {
+const Markdown = ({ children = '', className, gfm = false, quoteNotes = false }: MarkdownProps) => {
   const content = String(children ?? '')
 
   if (!content.trim()) {
@@ -27,7 +29,11 @@ const Markdown = ({ children = '', className, gfm = false }: MarkdownProps) => {
   }
 
   return (
-    <div className={[styles.markdown, gfm && styles.gfm, className].filter(Boolean).join(' ')}>
+    <div
+      className={[styles.markdown, quoteNotes && styles.quoteNotes, className]
+        .filter(Boolean)
+        .join(' ')}
+    >
       <ReactMarkdown
         remarkPlugins={gfm ? [remarkGfm] : undefined}
         rehypePlugins={[rehypeRaw]}
@@ -60,7 +66,5 @@ const Markdown = ({ children = '', className, gfm = false }: MarkdownProps) => {
     </div>
   )
 }
-
-export const GfmMarkdown = (props: Omit<MarkdownProps, 'gfm'>) => <Markdown {...props} gfm />
 
 export default Markdown
