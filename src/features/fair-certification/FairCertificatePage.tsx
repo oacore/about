@@ -108,7 +108,7 @@ const FairCertificatePage = ({ repository, certificateUrl }: FairCertificatePage
 
               <Image
                 alt={`${level} FAIR certification seal`}
-                className={`${styles.seal} ${styles[`seal-${repository.level}`]}`}
+                className={styles.seal}
                 priority
                 src={LEVEL_SEALS[repository.level]}
               />

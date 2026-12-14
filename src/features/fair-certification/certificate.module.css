@@ -248,18 +248,8 @@
 }
 
 .seal {
-  height: auto;
-}
-
-/* Gold and silver artwork has padding around it; bronze is cropped to the ribbon */
-.seal-gold,
-.seal-silver {
   width: 280px;
-  margin: -2rem 0 -2.5rem;
-}
-
-.seal-bronze {
-  width: 240px;
+  height: auto;
 }
 
 .moreInfo {

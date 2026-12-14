@@ -306,6 +306,7 @@ const ServicePage = ({
 
         {applicationProcess ? (
           <ServiceSteps
+            id="how-to-apply"
             steps={applicationProcess.applicationProcess.steps}
             title={applicationProcess.applicationProcess.title}
           />
