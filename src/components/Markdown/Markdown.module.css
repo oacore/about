@@ -44,9 +44,9 @@
   text-decoration: underline;
 }
 
-/* GFM content (Graph API docs): a quote (> in markdown, the quote button in Netlify CMS) is a
-   yellow note, same look as a section's `note` callout */
-.gfm blockquote {
+/* Documentation guides: a quote (> in markdown, the quote button in Netlify CMS) is a yellow
+   note, same look as a section's `note` callout */
+.quoteNotes blockquote {
   margin: 0 0 24px;
   padding: 16px 20px;
   color: #212121;
@@ -55,11 +55,11 @@
   border-radius: 4px;
 }
 
-.gfm blockquote p {
+.quoteNotes blockquote p {
   margin: 0 0 12px;
 }
 
-.gfm blockquote p:last-child {
+.quoteNotes blockquote p:last-child {
   margin-bottom: 0;
 }
 
