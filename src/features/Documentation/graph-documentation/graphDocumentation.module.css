@@ -1,0 +1,14 @@
+/* Graph API docs images (in the text and from the Images field): 70% of the column, centred,
+   as on the old about site. Smaller images keep their own size */
+.page section[data-doc-section] figure > div {
+  width: 100%;
+}
+
+.page section[data-doc-section] img {
+  display: block;
+  width: auto;
+  max-width: 70%;
+  height: auto;
+  margin-right: auto;
+  margin-left: auto;
+}

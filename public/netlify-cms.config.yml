@@ -2180,7 +2180,8 @@ collections:
                         hint: >
                           Highlighted note shown above the description, with a
                           light yellow background. Use this for under-development
-                          notices.
+                          notices. For a yellow note further down the text, use
+                          the quote button in the Description editor.
                       - name: descriptionAbout
                         widget: markdown
                         label: Description
@@ -2188,7 +2189,8 @@ collections:
                         hint: >
                           Markdown content for the section. Supports paragraphs,
                           lists, headings (##, ###), markdown tables, and fenced
-                          code blocks (```json, ```bash).
+                          code blocks (```json, ```bash). Quotes (the quote button,
+                          or > in markdown) show as yellow notes.
                       - name: contentBlocks
                         widget: list
                         label: Content blocks

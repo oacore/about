@@ -27,7 +27,7 @@ const Markdown = ({ children = '', className, gfm = false }: MarkdownProps) => {
   }
 
   return (
-    <div className={[styles.markdown, className].filter(Boolean).join(' ')}>
+    <div className={[styles.markdown, gfm && styles.gfm, className].filter(Boolean).join(' ')}>
       <ReactMarkdown
         remarkPlugins={gfm ? [remarkGfm] : undefined}
         rehypePlugins={[rehypeRaw]}
