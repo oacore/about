@@ -1,17 +1,35 @@
-/* Graph API docs images (in the text and from the Images field): at most 70% of the column
-   wide (as on the old about site) and 500px tall, centred, proportions kept. Tall diagrams get
-   narrower instead of filling the screen; smaller images keep their own size */
+/* Graph API docs images (in the text and from the Images field), centred */
 .page section[data-doc-section] figure > div {
   width: 100%;
 }
 
+/* Entity diagrams: all 230px tall */
 .page section[data-doc-section] img {
   display: block;
   width: auto;
   max-width: 100%;
+  height: 250px;
+  margin-right: auto;
+  margin-left: auto;
+  object-fit: cover;
+}
+
+
+.page section[data-doc-section] img[src$='/data-model.png'],
+.page section[data-doc-section] img[src$='/works.png'],
+.page section[data-doc-section] img[src$='/works_v2.png'],
+.page section[data-doc-section] img[src$='/works_v3.png'],
+.page section[data-doc-section] img[src$='/journals.png'],
+.page section[data-doc-section] img[src$='/journals_v2.png'],
+.page section[data-doc-section] img[src$='/dataproviders.png'],
+.page section[data-doc-section] img[src$='/grants.png'],
+.page section[data-doc-section] img[src$='/funders.png'],
+.page section[data-doc-section] img[src$='/works-citations-outputs2.png'] {
   height: auto;
   max-height: 500px;
   object-fit: contain;
-  margin-right: auto;
-  margin-left: auto;
+}
+
+.page section[data-doc-section] img[src$='/outputs.png'] {
+  height: 200px;
 }
