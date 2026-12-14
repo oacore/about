@@ -7,6 +7,7 @@ const GraphDocumentationPage = ({ docs, navigation }: GraphDocumentationPageProp
   <DocumentationGuidePage
     docs={docs.items}
     docsTitle={GRAPH_DOCUMENTATION_TITLE}
+    gfm
     navigation={navigation}
     tutorial={docs.tutorial}
   />
