@@ -1,0 +1,183 @@
+.breadcrumb {
+  margin: 2rem 0 0;
+  font-size: 16px;
+}
+
+.breadcrumb a {
+  color: var(--gray-700, #616161) !important;
+}
+
+.section {
+  padding-top: 2.5rem;
+}
+
+.title {
+  margin: 0 0 1.5rem;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.groups {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.group {
+  flex-basis: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.groupTitle {
+  margin: 0;
+  padding: 1.25rem 1rem;
+  color: var(--white, #fff);
+  background-color: var(--color-primary, #b75400);
+  font-size: 20px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.plans {
+  display: flex;
+  flex: 1;
+  gap: 0.6rem;
+}
+
+.plan {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 1rem 1.25rem;
+  background-color: var(--gray-100, #f4f4f4);
+  text-align: center;
+}
+
+.planTitle,
+.planTitlePlaceholder {
+  align-self: stretch;
+  margin: 0 0 1rem;
+  padding: 0.5rem;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.planTitle {
+  background-color: var(--gray-200, #ebebeb);
+}
+
+.planTitlePlaceholder {
+  visibility: hidden;
+}
+
+.prices {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.price {
+  color: var(--color-primary, #b75400);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.original {
+  color: var(--gray-900, #212121);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.note {
+  margin: 1rem 0 0;
+  color: var(--gray-700, #616161);
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .groups,
+  .plans {
+    flex-direction: column;
+  }
+}
+
+/* Certified repositories table */
+.repositoriesTitle {
+  margin: 0 0 1.5rem;
+  font-size: 34px;
+}
+
+.search {
+  margin-bottom: 1.5rem;
+  border-color: var(--color-primary, #b75400);
+}
+
+.search::placeholder {
+  color: var(--color-primary, #b75400);
+}
+
+.repositoriesTable :global(.ant-table-thead > tr > th) {
+  padding: 12px 10px;
+  background: transparent;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.repositoriesTable :global(.ant-table-thead > tr > th::before) {
+  display: none;
+}
+
+.repositoriesTable :global(.ant-table-tbody > tr > td) {
+  padding: 10px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.repositoriesTable :global(.ant-table-tbody > tr > td).organisationCell {
+  padding-left: 0;
+}
+
+.organisation {
+  display: flex;
+  align-items: center;
+}
+
+.organisationName {
+  font-size: 16px;
+  font-weight: 500;
+  white-space: normal;
+}
+
+.level {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.levelBadge {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.tableLink {
+  color: var(--color-primary, #b75400);
+  font-weight: 600;
+}
+
+.tableLink:hover {
+  color: var(--color-primary, #b75400);
+  text-decoration: underline;
+}
+
+.paginationRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2rem;
+  margin-top: 2rem;
+  font-size: 16px;
+}

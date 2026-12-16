@@ -230,6 +230,17 @@
   color: var(--color-text-secondary, #212121);
 }
 
+.certificateItem .title {
+  font-size: 24px;
+  margin: 0;
+}
+
+.certificateItem .subtitle {
+  font-size: 16px;
+  text-align: left;
+}
+
+
 .badge {
   position: absolute;
   top: -1rem;
@@ -558,4 +569,119 @@
     flex-direction: row-reverse;
     justify-content: flex-start;
   }
+}
+
+/* FAIR certification: "Demonstrate FAIRness" overview */
+.fairOverview {
+  padding: 3rem;
+  background-color: var(--gray-100, #f4f4f4);
+}
+
+.fairOverviewContent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.fairOverviewTitle p {
+  margin: 0 0 1.5rem;
+  color: var(--gray-900, #212121);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.fairOverviewTitle span {
+  color: var(--color-primary, #b75400);
+}
+
+.fairOverviewSubtitle p,
+.fairOverviewDescription p {
+  margin: 0;
+  color: var(--gray-900, #212121);
+}
+
+.fairOverviewHighlight p {
+  margin: 1.5rem 0 0;
+  color: var(--color-primary, #b75400);
+  font-weight: 500;
+}
+
+.fairOverviewItems {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fairOverviewItem {
+  padding: 1.5rem 1rem;
+  border-radius: 2px;
+  color: var(--white, #fff);
+  background-color: var(--color-primary, #b75400);
+  font-size: 20px;
+  font-weight: 500;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .fairOverview {
+    padding: 1.5rem;
+  }
+
+  .fairOverviewContent,
+  .fairOverviewItems {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .fairOverviewTitle p {
+    font-size: 32px;
+  }
+}
+
+/* FAIR certification: comparison table (reuses the membership "details" table) */
+.comparisonTable :global(.ant-table-thead > tr > th) {
+  padding: 1rem 1.5rem !important;
+  background-color: var(--gray-100, #f4f4f4) !important;
+  text-align: center;
+}
+
+.comparisonTable :global(.ant-table-thead > tr > th:first-child) {
+  text-align: left;
+}
+
+.comparisonTable :global(.ant-table-thead p) {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.comparisonTable :global(.ant-table-thead > tr > th > div) {
+  margin-bottom: 0;
+}
+
+.comparisonTable :global(.ant-table-tbody > tr > td) {
+  background-color: var(--white, #fff) !important;
+}
+
+.comparisonTable :global(.ant-table-tbody > tr > td:not(:first-child)) {
+  width: 20%;
+}
+
+/* "Proven experience" stats */
+.provenExperienceText p {
+  margin: 0;
+}
+
+.provenExperienceStats {
+  margin: 1.5rem 0;
+}
+
+.provenExperienceStats .statisticsBox {
+  background-color: var(--gray-100, #f4f4f4);
+  border-bottom-width: 2px;
+  padding: 1.5rem 2rem;
 }

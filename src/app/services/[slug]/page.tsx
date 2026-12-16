@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import ServicePage from '@components/pages'
 import { TURNSTILE_SITE_KEY } from '@config/env'
+import { fetchFairCertificates } from '@services/fairCertification'
 
 import { loadRegistrationAssets } from '../loadRegistrationAssets'
 import {
@@ -42,15 +43,18 @@ const ServiceContentPage = async ({ params }: ServiceContentPageProps) => {
   }
 
   const isRegistrationProduct = slug === 'api' || slug === 'dataset'
-  const [page, registrationAssets] = await Promise.all([
+  const [page, registrationAssets, fairCertificates] = await Promise.all([
     loadContentPage(slug),
     isRegistrationProduct ? loadRegistrationAssets() : Promise.resolve(null),
+    // An API outage shows an empty table rather than failing the page
+    slug === 'fair-certification' ? fetchFairCertificates().catch(() => []) : Promise.resolve([]),
   ])
 
   return (
     <ServicePage
       {...page}
       countries={registrationAssets?.countries}
+      fairCertificates={fairCertificates}
       id={page.id ?? slug}
       registrationCopy={registrationAssets?.registration}
       turnstileSiteKey={TURNSTILE_SITE_KEY}

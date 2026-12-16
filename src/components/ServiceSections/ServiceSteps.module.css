@@ -100,3 +100,17 @@
   width: 100%;
   height: auto;
 }
+
+/* Links sit on the orange step background, so keep them white and underlined */
+.stepDescription a[href] {
+  color: #fff;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.stepDescription a[href]:hover,
+.stepDescription a[href]:active,
+.stepDescription a[href]:focus-visible {
+  color: #fff;
+  text-decoration-thickness: 2px;
+}
