@@ -1,0 +1,29 @@
+.panel {
+  padding: 24px;
+  background: var(--color-bg-container, #fff);
+  border: 1px solid var(--color-border, #e0e0e0);
+  border-radius: var(--border-radius-xs, 2px);
+}
+
+.warning {
+  background: #fff4cf;
+  border-color: transparent;
+}
+
+.success {
+  padding-block: 16px;
+  background: #ecf5df;
+  border-color: transparent;
+}
+
+.success p {
+  color: var(--success-dark, #5a9216);
+  font-size: var(--font-size-md, 14px);
+  line-height: 26px;
+}
+
+@media (max-width: 768px) {
+  .panel {
+    padding: 16px;
+  }
+}

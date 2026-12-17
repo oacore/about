@@ -1,0 +1,104 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 20px 16px 24px;
+  text-align: center;
+  background: var(--color-bg-container, #fff);
+  border: 1px solid var(--color-border, #e0e0e0);
+  border-radius: var(--border-radius-lg, 8px);
+}
+
+.caption {
+  min-height: 16px;
+  color: var(--color-text-primary, #616161);
+  font-size: var(--font-size-sm, 12px);
+  line-height: 16px;
+  text-align: center;
+}
+
+.name {
+  margin: 4px 0;
+  padding: 2px 10px;
+  color: var(--color-text-secondary, #212121);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  background: #f0f0f0;
+  border-radius: var(--border-radius-sm, 4px);
+}
+
+.value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.amount {
+  color: var(--color-primary, #b75400);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.unit {
+  color: var(--color-text-secondary, #212121);
+  font-size: var(--font-size-md, 14px);
+  font-weight: 500;
+}
+
+.text,
+.text p {
+  color: var(--color-text-secondary, #212121);
+  font-size: var(--font-size-lg, 16px);
+  text-align: center;
+}
+
+.text a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.sizes {
+  margin: 0;
+  padding: 0;
+  color: var(--color-text-secondary, #212121);
+  font-size: var(--font-size-lg, 16px);
+  line-height: 25px;
+  list-style: none;
+}
+
+.sizeValue {
+  color: var(--color-primary, #b75400);
+}
+
+.action {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* Plan the account can't take yet: muted values */
+.unavailable .name,
+.unavailable .amount,
+.unavailable .unit,
+.unavailable .text,
+.unavailable .text p,
+.unavailable .sizes,
+.unavailable .sizeValue {
+  color: var(--color-text-primary, #616161);
+}
+
+/* Plan the account already has */
+.current {
+  background: #ecf5df;
+}
+
+.current .name {
+  color: var(--color-text-white, #fff);
+  background: var(--success-dark, #5a9216);
+}

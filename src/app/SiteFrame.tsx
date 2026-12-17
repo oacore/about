@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Suspense, type ReactNode } from 'react'
 
+import { ACCOUNT_AREA_ROUTES } from '@features/account/routes'
 import { useAnalytics } from '@hooks/useAnalytics'
 import { getSearchUrl } from '@utils/resolveHref'
 
@@ -42,6 +43,24 @@ const handleSearch = (query: string) => {
 const SiteFrame = ({ children, searchPlaceholder }: SiteFrameProps) => {
   const pathname = usePathname() ?? ''
   const showFooter = !NO_FOOTER_PATHS.some((path) => pathname.includes(path))
+  // The signed-in account area has its own app bar and sidebar instead of the site header/footer
+  const isAccountArea =
+    pathname === ACCOUNT_AREA_ROUTES.root || pathname.startsWith(`${ACCOUNT_AREA_ROUTES.root}/`)
+
+  if (isAccountArea) {
+    return (
+      <div className={styles.shell}>
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
+        <a className={styles.skipLink} href="#content">
+          Skip to main content
+        </a>
+        {children}
+        <SiteCookiesPopup linkComponent={Link} />
+      </div>
+    )
+  }
 
   return (
     <div className={styles.shell}>
