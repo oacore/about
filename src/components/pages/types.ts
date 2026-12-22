@@ -1,3 +1,8 @@
+import type {
+  FairCertifiedRepositoriesSection,
+  FairCertifiedRepository,
+} from '@features/fair-certification/types'
+import type { MembershipComparisonTable } from '@features/membership/types'
 import type { Country, RegistrationCopy } from '@features/registration/types'
 
 export type ServicePageAction = {
@@ -161,6 +166,30 @@ export type ServicePageProps = {
       }>
     }
   }
+  fairOverview?: {
+    fairOverview: {
+      title: string
+      subtitle?: string
+      description: string
+      highlight?: string
+      items?: Array<{ title: string }>
+    }
+  }
+  comparison?: {
+    comparison: MembershipComparisonTable
+  }
+  provenExperience?: {
+    provenExperience: {
+      title: string
+      description?: string
+      items: Array<{ title: string; count: string | number; caption: string }>
+      note?: string
+    }
+  }
+  certifiedRepositories?: {
+    certifiedRepositories: FairCertifiedRepositoriesSection
+  }
+  fairCertificates?: FairCertifiedRepository[]
   certificates?: {
     certificates: Array<{ title: string; description: string; picture: string }>
   }

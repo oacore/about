@@ -13,6 +13,8 @@ export type MarkdownPageData = {
   lead?: string
   keywords?: string | string[]
   body?: string
+  /** Render GitHub Flavored Markdown (tables) */
+  gfm?: boolean
   services?: ServiceMainWrapperService[]
 }
 
@@ -48,6 +50,9 @@ export const DOCUMENTATION_PAGE_SLUGS = [
 
 export type DocumentationPageSlug = (typeof DOCUMENTATION_PAGE_SLUGS)[number]
 
+/** Documentation pages stored as `docs/<slug>.json` (`title`, `body`) instead of `docs/<slug>.md`. */
+const JSON_DOCUMENTATION_SLUGS: DocumentationPageSlug[] = ['fastsync']
+
 const OPEN_ACCESS_PAGE_SLUG = 'how-core-supports-open-access'
 
 export const isStaticPageSlug = (slug: string): slug is StaticPageSlug =>
@@ -81,10 +86,18 @@ const loadSectionsAsMarkdownPage = cache(async (source: string): Promise<Markdow
   }
 })
 
+const loadJsonDocumentationPage = cache(async (slug: string): Promise<MarkdownPageData> => {
+  const page = (await getSections(`docs/${slug}.json`)) as MarkdownPageData
+
+  return { ...page, gfm: true }
+})
+
 export const loadStaticMarkdownPage = (slug: StaticPageSlug): Promise<MarkdownPageData> => {
   const source = SECTION_PAGE_SOURCES[slug]
   return source ? loadSectionsAsMarkdownPage(source) : loadMarkdownPage('pages', slug)
 }
 
 export const loadDocumentationMarkdownPage = (slug: DocumentationPageSlug) =>
-  loadMarkdownPage('docs', slug)
+  JSON_DOCUMENTATION_SLUGS.includes(slug)
+    ? loadJsonDocumentationPage(slug)
+    : loadMarkdownPage('docs', slug)

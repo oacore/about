@@ -44,6 +44,25 @@
   text-decoration: underline;
 }
 
+/* Documentation guides: a quote (> in markdown, the quote button in Netlify CMS) is a yellow
+   note, same look as a section's `note` callout */
+.quoteNotes blockquote {
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  color: #212121;
+  background-color: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: 4px;
+}
+
+.quoteNotes blockquote p {
+  margin: 0 0 12px;
+}
+
+.quoteNotes blockquote p:last-child {
+  margin-bottom: 0;
+}
+
 .markdown :global(.card) {
   position: relative;
   display: flex;
@@ -72,6 +91,27 @@
   width: auto;
   max-width: 100%;
   height: auto;
+}
+
+.markdown table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 var(--spacing-md, 16px);
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.markdown th,
+.markdown td {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border, #e0e0e0);
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown th {
+  background-color: var(--color-bg-layout, #f5f5f5);
 }
 
 .markdown pre {
