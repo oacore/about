@@ -14,7 +14,7 @@ const MarkdownPage = ({ data }: MarkdownPageProps) => (
     <h1 className={styles.title}>{data.headline ?? data.title}</h1>
     {data.lead ? <p className={styles.lead}>{data.lead}</p> : null}
     <div className={styles.content}>
-      <Markdown>{data.body}</Markdown>
+      <Markdown gfm={data.gfm}>{data.body}</Markdown>
     </div>
     {data.services?.length ? <ServiceMainWrapper services={data.services} /> : null}
   </Layout>

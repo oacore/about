@@ -2272,6 +2272,33 @@ collections:
                         required: false
                         default: false
 
+  - name: docs-fastsync
+
+    create: false
+    delete: false
+
+    label: 📘 FastSync documentation
+    label_singular: section
+    description: >
+      FastSync documentation page (core.ac.uk/documentation/fastsync).
+
+    preview_path: api/preview?page=documentation/fastsync&ref=cms/docs-fastsync/{{slug}}
+
+    files:
+      - name: fastsync
+        label: Documentation
+        file: docs/fastsync.json
+        fields:
+          - name: title
+            widget: string
+            label: Title
+            hint: >
+              Main heading of the page. Also displayed in the browser as a tab
+              name and in Google.
+          - name: body
+            widget: markdown
+            label: Content
+
   - name: FAQs
 
     create: false
