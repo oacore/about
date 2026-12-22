@@ -44,6 +44,7 @@ export const getMockAccount = ({ type, subscribed }: AccountPreview = {}): Accou
             activeUntil: '17/11/2027',
           },
           dataset: { planId: 'metadata', subscribedOn: '17/11/2026', activeUntil: '17/11/2027' },
+          fastSync: { planId: 'fastSync', subscribedOn: '17/11/2026', activeUntil: '17/11/2027' },
         }
       : {},
     datasetPlans: isSubscribed ? ['metadata', 'works'] : [],
@@ -107,5 +108,10 @@ export const getMockAccount = ({ type, subscribed }: AccountPreview = {}): Accou
       { name: 'core-2026-09-fulltext', format: 'TAR.ZST', size: '694 GB', released: '24 Sep 2026' },
       { name: 'data-providers-2026-09', format: 'CSV.GZ', size: '24 GB', released: '24 Sep 2026' },
     ],
+    // Placeholder signature: a real SAS token is a credential and must never be committed
+    fastSync: {
+      sasToken:
+        'sv=2025-11-05&srt=co&sp=r&se=2027-04-29T19:34:17Z&st=2026-04-29T11:09:17Z&spr=https&sig=EXAMPLE_SIGNATURE',
+    },
   }
 }

@@ -14,8 +14,8 @@ import ServiceCard from '../components/ServiceCard/ServiceCard'
 import StatusBadge from '../components/StatusBadge/StatusBadge'
 import SubscribeModal from '../components/SubscribeModal/SubscribeModal'
 import { useAccountHref } from '../hooks/useAccountHref'
-import { ACCOUNT_AREA_ROUTES } from '../routes'
-import type { Account, PlanOffer, ServiceId, WorkspaceContent } from '../types'
+import { SERVICE_ROUTES } from '../routes'
+import type { Account, PlanOffer, PlanServiceId, ServiceId, WorkspaceContent } from '../types'
 import styles from './views.module.css'
 
 type SubscribeViewProps = {
@@ -23,18 +23,11 @@ type SubscribeViewProps = {
   content: WorkspaceContent
 }
 
-type ExpandableSection = ServiceId | 'fastSync'
-
 // TODO: swap for the exact design SVGs once provided
-const SERVICE_ICONS: Record<ExpandableSection, ReactNode> = {
+const SERVICE_ICONS: Record<ServiceId, ReactNode> = {
   api: <SettingOutlined />,
   dataset: <DatabaseOutlined />,
   fastSync: <SyncOutlined />,
-}
-
-const SERVICE_ROUTES: Record<ServiceId, string> = {
-  api: ACCOUNT_AREA_ROUTES.api,
-  dataset: ACCOUNT_AREA_ROUTES.dataset,
 }
 
 const SubscribeView = ({ account, content }: SubscribeViewProps) => {
@@ -42,18 +35,18 @@ const SubscribeView = ({ account, content }: SubscribeViewProps) => {
   const withQuery = useAccountHref()
   const { subscribe, statuses } = content
   const offers = subscribe.offers[account.type]
-  const [expanded, setExpanded] = useState<Record<ExpandableSection, boolean>>({
+  const [expanded, setExpanded] = useState<Record<ServiceId, boolean>>({
     api: false,
     dataset: false,
     fastSync: false,
   })
-  const [modalService, setModalService] = useState<ServiceId | null>(null)
+  const [modalService, setModalService] = useState<PlanServiceId | null>(null)
 
-  const handleToggle = (section: ExpandableSection) => () => {
+  const handleToggle = (section: ServiceId) => () => {
     setExpanded((current) => ({ ...current, [section]: !current[section] }))
   }
 
-  const handleOpenModal = (serviceId: ServiceId) => () => {
+  const handleOpenModal = (serviceId: PlanServiceId) => () => {
     setModalService(serviceId)
   }
 
@@ -65,7 +58,7 @@ const SubscribeView = ({ account, content }: SubscribeViewProps) => {
     router.push(withQuery(href))
   }
 
-  const isCurrentPlan = (serviceId: ServiceId, offer: PlanOffer): boolean => {
+  const isCurrentPlan = (serviceId: PlanServiceId, offer: PlanOffer): boolean => {
     if (serviceId === 'api') {
       return account.subscriptions.api?.planId === offer.id
     }
@@ -74,7 +67,7 @@ const SubscribeView = ({ account, content }: SubscribeViewProps) => {
   }
 
   // UI only: register / upgrade flows are not wired yet
-  const renderPlanAction = (serviceId: ServiceId, offer: PlanOffer, isCurrent: boolean) => {
+  const renderPlanAction = (serviceId: PlanServiceId, offer: PlanOffer, isCurrent: boolean) => {
     if (isCurrent) {
       return (
         <Button onClick={handleNavigate(SERVICE_ROUTES[serviceId])} type="text">
@@ -98,30 +91,41 @@ const SubscribeView = ({ account, content }: SubscribeViewProps) => {
     )
   }
 
-  const renderServiceSection = (serviceId: ServiceId) => {
+  const renderBadge = (serviceId: ServiceId) => {
+    const isSubscribed = Boolean(account.subscriptions[serviceId])
+
+    return (
+      <StatusBadge
+        label={isSubscribed ? statuses.active : statuses.notSubscribed}
+        tone={isSubscribed ? 'success' : 'neutral'}
+      />
+    )
+  }
+
+  const getMeta = (serviceId: ServiceId) => {
     const subscription = account.subscriptions[serviceId]
-    const isSubscribed = Boolean(subscription)
+
+    if (!subscription) {
+      return undefined
+    }
+
+    return [
+      { label: subscribe.subscribedOn, value: subscription.subscribedOn },
+      { label: subscribe.activeUntil, value: subscription.activeUntil ?? '' },
+    ]
+  }
+
+  const renderServiceSection = (serviceId: PlanServiceId) => {
+    const isSubscribed = Boolean(account.subscriptions[serviceId])
     const isExpanded = isSubscribed || expanded[serviceId]
     const service = subscribe.services[serviceId]
 
     return (
       <ServiceCard
-        badge={
-          <StatusBadge
-            label={isSubscribed ? statuses.active : statuses.notSubscribed}
-            tone={isSubscribed ? 'success' : 'neutral'}
-          />
-        }
+        badge={renderBadge(serviceId)}
         description={service.description}
         icon={SERVICE_ICONS[serviceId]}
-        meta={
-          subscription
-            ? [
-                { label: subscribe.subscribedOn, value: subscription.subscribedOn },
-                { label: subscribe.activeUntil, value: subscription.activeUntil ?? '' },
-              ]
-            : undefined
-        }
+        meta={getMeta(serviceId)}
         title={service.title}
       >
         {isExpanded ? (
@@ -162,6 +166,14 @@ const SubscribeView = ({ account, content }: SubscribeViewProps) => {
   }
 
   const renderFastSyncActions = () => {
+    if (account.subscriptions.fastSync) {
+      return (
+        <Button onClick={handleNavigate(SERVICE_ROUTES.fastSync)} type="primary">
+          {subscribe.actions.viewDetails}
+        </Button>
+      )
+    }
+
     const hasSubscribe = offers.fastSyncActions.includes('subscribe')
 
     return (
@@ -192,9 +204,10 @@ const SubscribeView = ({ account, content }: SubscribeViewProps) => {
           variant="section"
         />
         <ServiceCard
-          badge={<StatusBadge label={statuses.notSubscribed} />}
+          badge={renderBadge('fastSync')}
           description={subscribe.services.fastSync.description}
           icon={SERVICE_ICONS.fastSync}
+          meta={getMeta('fastSync')}
           title={subscribe.services.fastSync.title}
         >
           {expanded.fastSync ? (

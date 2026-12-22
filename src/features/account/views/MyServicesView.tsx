@@ -9,7 +9,7 @@ import Panel from '../components/Panel/Panel'
 import ServiceCard from '../components/ServiceCard/ServiceCard'
 import StatusBadge from '../components/StatusBadge/StatusBadge'
 import { useAccountHref } from '../hooks/useAccountHref'
-import { ACCOUNT_AREA_ROUTES } from '../routes'
+import { ACCOUNT_AREA_ROUTES, SERVICE_ROUTES } from '../routes'
 import type { Account, ServiceId, WorkspaceContent } from '../types'
 import { fillTemplate } from '../utils'
 import styles from './views.module.css'
@@ -17,11 +17,6 @@ import styles from './views.module.css'
 type MyServicesViewProps = {
   account: Account
   content: WorkspaceContent
-}
-
-const SERVICE_ROUTES: Record<ServiceId, string> = {
-  api: ACCOUNT_AREA_ROUTES.api,
-  dataset: ACCOUNT_AREA_ROUTES.dataset,
 }
 
 const MyServicesView = ({ account, content }: MyServicesViewProps) => {
@@ -45,15 +40,15 @@ const MyServicesView = ({ account, content }: MyServicesViewProps) => {
       return ''
     }
 
-    const plan =
-      serviceId === 'api'
-        ? fillTemplate(myServices.planLabel, { plan: accountTypes[account.type] })
-        : myServices.freeAccess
+    const plans: Partial<Record<ServiceId, string>> = {
+      api: fillTemplate(myServices.planLabel, { plan: accountTypes[account.type] }),
+      dataset: myServices.freeAccess,
+    }
 
     return [
-      plan,
+      plans[serviceId],
       fillTemplate(myServices.subscribed, { date: subscription.subscribedOn }),
-      serviceId === 'api' && subscription.activeUntil
+      serviceId !== 'dataset' && subscription.activeUntil
         ? fillTemplate(myServices.expires, { date: subscription.activeUntil })
         : '',
     ]

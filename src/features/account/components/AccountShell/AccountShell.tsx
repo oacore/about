@@ -41,6 +41,7 @@ const AccountShell = ({ account, content, children }: AccountShellProps) => {
   const serviceItems: NavItem[] = [
     { key: 'api', href: ACCOUNT_AREA_ROUTES.api, label: nav.api, nested: true },
     { key: 'dataset', href: ACCOUNT_AREA_ROUTES.dataset, label: nav.dataset, nested: true },
+    { key: 'fastSync', href: ACCOUNT_AREA_ROUTES.fastSync, label: nav.fastSync, nested: true },
   ].filter((item) => account.subscriptions[item.key as keyof Account['subscriptions']])
 
   const mainItems: NavItem[] = [

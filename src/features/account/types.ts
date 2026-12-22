@@ -2,7 +2,10 @@
 
 export type AccountType = 'personal' | 'academic' | 'nonAcademic'
 
-export type ServiceId = 'api' | 'dataset'
+/** Services sold as plans on the Subscribe page */
+export type PlanServiceId = 'api' | 'dataset'
+
+export type ServiceId = PlanServiceId | 'fastSync'
 
 export type Subscription = {
   planId: string
@@ -50,6 +53,9 @@ export type Account = {
   }
   datasets: DatasetRelease[]
   archivedFiles: ArchivedFile[]
+  fastSync: {
+    sasToken: string
+  }
 }
 
 /* ---------- content repo: account/workspace.json ---------- */
@@ -113,6 +119,7 @@ export type WorkspaceContent = {
     myServices: string
     api: string
     dataset: string
+    fastSync: string
     subscribe: string
     myAccount: string
     settings: string
@@ -144,10 +151,10 @@ export type WorkspaceContent = {
     subscribedOn: string
     activeUntil: string
     currentPlan: string
-    services: Record<ServiceId, ServiceCopy> & { fastSync: ServiceCopy & { details: string } }
+    services: Record<PlanServiceId, ServiceCopy> & { fastSync: ServiceCopy & { details: string } }
     enterprise: { title: string; description: string }
     offers: Record<AccountType, AccountOffers>
-    modals: Record<AccountType, Record<ServiceId, SubscribeModalContent>>
+    modals: Record<AccountType, Record<PlanServiceId, SubscribeModalContent>>
     modalFields: {
       libraryEmail: string
       libraryEmailInvalid: string
@@ -199,5 +206,36 @@ export type WorkspaceContent = {
       example: string
       close: string
     }
+  }
+}
+
+/* ---------- content repo: account/fastsync.json ---------- */
+
+export type DocFieldRow = {
+  name: string
+  description: string
+}
+
+export type DocBlock =
+  | { type: 'text'; text: string }
+  | { type: 'step'; title: string }
+  | { type: 'code'; label: string; code: string }
+  | { type: 'note'; title: string; text: string }
+  | { type: 'fields'; columns: Record<keyof DocFieldRow, string>; rows: DocFieldRow[] }
+
+export type DocSectionContent = {
+  id: string
+  title: string
+  blocks: DocBlock[]
+}
+
+export type FastSyncContent = {
+  title: string
+  description: string
+  sasToken: string
+  documentation: {
+    title: string
+    onThisPage: string
+    sections: DocSectionContent[]
   }
 }
