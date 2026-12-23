@@ -19620,7 +19620,7 @@
     "name": "Harbin Institute of Technology",
     "alpha_two_code": "CN",
     "state-province": null,
-    "domains": ["hit.edu.cn"],
+    "domains": ["hit.edu.cn", "stu.hit.edu.cn"],
     "country": "China"
   },
   {
