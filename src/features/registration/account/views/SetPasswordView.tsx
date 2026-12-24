@@ -2,10 +2,12 @@
 
 import { Button, Form } from 'antd'
 import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
 
 import AccountCard from '../components/AccountCard'
 import AccountLayout from '../components/AccountLayout'
 import PasswordInput from '../components/PasswordInput'
+import { useVerificationToken } from '../hooks/useVerificationToken'
 import { ACCOUNT_ROUTES } from '../routes'
 import styles from '../styles.module.css'
 import type { AccountContent } from '../types'
@@ -22,10 +24,18 @@ type SetPasswordViewProps = {
 
 const SetPasswordView = ({ content, email }: SetPasswordViewProps) => {
   const router = useRouter()
+  const token = useVerificationToken()
   const [form] = Form.useForm<SetPasswordValues>()
   const { aside, emailFallback, fields, setPassword } = content
 
-  // UI only: setting the password is not wired to the API yet
+  // Without a token there is nothing to verify: send the user back to "Check your inbox"
+  useEffect(() => {
+    if (token === null || token === '') {
+      router.replace(ACCOUNT_ROUTES.verifyEmail)
+    }
+  }, [router, token])
+
+  // UI only: verifying the token and setting the password are not wired to the API yet
   const handleSubmit = () => {
     router.push(ACCOUNT_ROUTES.signIn)
   }

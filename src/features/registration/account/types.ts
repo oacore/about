@@ -42,6 +42,7 @@ export type CreateAccountContent = {
   organisationHint: string
   consents: Record<'terms' | 'privacy' | 'productEmails' | 'newsletter', AccountConsent>
   existingServices: string
+  errorMessage: string
   submit: string
 }
 

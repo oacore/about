@@ -2,7 +2,8 @@
 export const ACCOUNT_ROUTES = {
   registration: '/registration',
   verifyEmail: '/registration/verify-email',
-  setPassword: '/registration/set-password',
+  // Opened from the verification email with the token in the hash: /account/verify#token=…
+  setPassword: '/account/verify',
   signIn: '/sign-in',
   forgotPassword: '/forgot-password',
 } as const

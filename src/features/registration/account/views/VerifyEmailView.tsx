@@ -3,6 +3,8 @@
 import { Button } from 'antd'
 import { useRouter } from 'next/navigation'
 
+import { useAccountRegistrationStore } from '@stores/account-registration'
+
 import AccountCard from '../components/AccountCard'
 import AccountLayout from '../components/AccountLayout'
 import { ACCOUNT_ROUTES } from '../routes'
@@ -11,11 +13,11 @@ import type { AccountContent } from '../types'
 
 type VerifyEmailViewProps = {
   content: AccountContent
-  email?: string
 }
 
-const VerifyEmailView = ({ content, email }: VerifyEmailViewProps) => {
+const VerifyEmailView = ({ content }: VerifyEmailViewProps) => {
   const router = useRouter()
+  const email = useAccountRegistrationStore((state) => state.email)
   const { aside, emailFallback, verifyEmail } = content
 
   // UI only: resending is not wired to the API yet

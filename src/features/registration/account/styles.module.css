@@ -296,6 +296,13 @@
   line-height: 16px;
 }
 
+.formError {
+  margin-bottom: 16px;
+  color: var(--color-danger, #c62828);
+  font-size: var(--font-size-md, 14px);
+  line-height: 20px;
+}
+
 /* ---------- consents ---------- */
 
 .consents {

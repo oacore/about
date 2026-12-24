@@ -2,11 +2,18 @@
 
 import { Button, Checkbox, Form, Input } from 'antd'
 import { useRouter } from 'next/navigation'
+import { useState } from 'react'
 
 import Markdown from '@components/Markdown/Markdown'
 import CountrySelect from '@components/pages/components/modal/registration/country-select'
 import OrganisationInput from '@components/pages/components/modal/registration/institution-select'
 import type { Country } from '@features/registration/types'
+import {
+  getRegistrationErrors,
+  registerAccount,
+  type AccountRegistrationInput,
+} from '@services/accounts'
+import { useAccountRegistrationStore } from '@stores/account-registration'
 
 import AccountCard from '../components/AccountCard'
 import AccountLayout from '../components/AccountLayout'
@@ -14,15 +21,26 @@ import { ACCOUNT_ROUTES } from '../routes'
 import styles from '../styles.module.css'
 import type { AccountContent } from '../types'
 
-type CreateAccountValues = {
-  accountName: string
-  email: string
+// Fields are named as in the API, so its validation errors map straight onto the form
+type CreateAccountValues = Omit<AccountRegistrationInput, 'institutionId'> & {
   organisation?: string
-  country: string
-  terms: boolean
-  privacy: boolean
-  productEmails: boolean
-  newsletter: boolean
+}
+
+const API_FIELDS = [
+  'accountName',
+  'email',
+  'countryCode',
+  'termsAccepted',
+  'privacyAccepted',
+  'productEmails',
+  'newsletter',
+] as const
+
+const INITIAL_VALUES: Partial<CreateAccountValues> = {
+  termsAccepted: false,
+  privacyAccepted: false,
+  productEmails: false,
+  newsletter: false,
 }
 
 type CreateAccountViewProps = {
@@ -38,12 +56,45 @@ const requiredConsent = (message?: string) => ({
 const CreateAccountView = ({ content, countries }: CreateAccountViewProps) => {
   const router = useRouter()
   const [form] = Form.useForm<CreateAccountValues>()
+  const setEmail = useAccountRegistrationStore((state) => state.setEmail)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [hasRequestFailed, setHasRequestFailed] = useState(false)
   const { aside, fields, createAccount } = content
   const { consents } = createAccount
 
-  // UI only: registration API is not wired yet, so continue to the next step of the flow
-  const handleSubmit = () => {
-    router.push(ACCOUNT_ROUTES.verifyEmail)
+  const showErrors = (error: unknown) => {
+    const errors = getRegistrationErrors(error)
+    const invalidFields = API_FIELDS.filter((name) => errors[name])
+
+    if (!invalidFields.length) {
+      setHasRequestFailed(true)
+      return
+    }
+
+    form.setFields(invalidFields.map((name) => ({ name, errors: [errors[name] ?? ''] })))
+    form.scrollToField(invalidFields[0], { block: 'center' })
+  }
+
+  const handleSubmit = async ({ organisation: _organisation, ...values }: CreateAccountValues) => {
+    setIsSubmitting(true)
+    setHasRequestFailed(false)
+
+    try {
+      const email = values.email.trim()
+
+      await registerAccount({
+        ...values,
+        accountName: values.accountName.trim(),
+        email,
+        // TODO: the API expects a CORE institution id, while the organisation search returns ROR ids
+        institutionId: null,
+      })
+      setEmail(email)
+      router.push(ACCOUNT_ROUTES.verifyEmail)
+    } catch (error) {
+      showErrors(error)
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -56,6 +107,7 @@ const CreateAccountView = ({ content, countries }: CreateAccountViewProps) => {
         <Form
           className={styles.form}
           form={form}
+          initialValues={INITIAL_VALUES}
           layout="vertical"
           onFinish={handleSubmit}
           requiredMark={false}
@@ -86,7 +138,7 @@ const CreateAccountView = ({ content, countries }: CreateAccountViewProps) => {
             <Form.Item
               className={styles.field}
               label={fields.country.label}
-              name="country"
+              name="countryCode"
               rules={[{ required: true, message: fields.country.requiredMessage }]}
             >
               <CountrySelect countries={countries} placeholder={fields.country.placeholder} />
@@ -96,7 +148,7 @@ const CreateAccountView = ({ content, countries }: CreateAccountViewProps) => {
           <div className={styles.consents}>
             <Form.Item
               className={styles.consent}
-              name="terms"
+              name="termsAccepted"
               rules={[requiredConsent(consents.terms.requiredMessage)]}
               valuePropName="checked"
             >
@@ -106,7 +158,7 @@ const CreateAccountView = ({ content, countries }: CreateAccountViewProps) => {
             </Form.Item>
             <Form.Item
               className={styles.consent}
-              name="privacy"
+              name="privacyAccepted"
               rules={[requiredConsent(consents.privacy.requiredMessage)]}
               valuePropName="checked"
             >
@@ -126,7 +178,12 @@ const CreateAccountView = ({ content, countries }: CreateAccountViewProps) => {
             </Form.Item>
           </div>
           <p className={styles.note}>{createAccount.existingServices}</p>
-          <Button className={styles.submit} htmlType="submit" type="primary">
+          {hasRequestFailed ? (
+            <p className={styles.formError} role="alert">
+              {createAccount.errorMessage}
+            </p>
+          ) : null}
+          <Button className={styles.submit} htmlType="submit" loading={isSubmitting} type="primary">
             {createAccount.submit}
           </Button>
         </Form>
