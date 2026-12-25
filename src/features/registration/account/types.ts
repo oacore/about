@@ -53,6 +53,8 @@ export type VerifyEmailContent = {
   instructions: string
   hint: string
   resend: string
+  resentMessage: string
+  errorMessage: string
   changeEmail: string
 }
 

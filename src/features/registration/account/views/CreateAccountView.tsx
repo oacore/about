@@ -56,7 +56,7 @@ const requiredConsent = (message?: string) => ({
 const CreateAccountView = ({ content, countries }: CreateAccountViewProps) => {
   const router = useRouter()
   const [form] = Form.useForm<CreateAccountValues>()
-  const setEmail = useAccountRegistrationStore((state) => state.setEmail)
+  const setRegistration = useAccountRegistrationStore((state) => state.setRegistration)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [hasRequestFailed, setHasRequestFailed] = useState(false)
   const { aside, fields, createAccount } = content
@@ -79,16 +79,16 @@ const CreateAccountView = ({ content, countries }: CreateAccountViewProps) => {
     setHasRequestFailed(false)
 
     try {
-      const email = values.email.trim()
-
-      await registerAccount({
+      const registration: AccountRegistrationInput = {
         ...values,
         accountName: values.accountName.trim(),
-        email,
+        email: values.email.trim(),
         // TODO: the API expects a CORE institution id, while the organisation search returns ROR ids
         institutionId: null,
-      })
-      setEmail(email)
+      }
+
+      await registerAccount(registration)
+      setRegistration(registration)
       router.push(ACCOUNT_ROUTES.verifyEmail)
     } catch (error) {
       showErrors(error)

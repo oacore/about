@@ -2,13 +2,16 @@
 
 import { create } from 'zustand'
 
+import type { AccountRegistrationInput } from '@services/accounts'
+
 type AccountRegistrationStore = {
-  email: string
-  setEmail: (email: string) => void
+  registration: AccountRegistrationInput | null
+  setRegistration: (registration: AccountRegistrationInput) => void
 }
 
-// Carries the email to the "Check your inbox" step without exposing it in the URL
+// Carries the submitted details to the "Check your inbox" step, which shows the email and can resend
+// the request. Kept in memory only, so personal data stays out of the URL and the browser storage
 export const useAccountRegistrationStore = create<AccountRegistrationStore>()((set) => ({
-  email: '',
-  setEmail: (email) => set({ email }),
+  registration: null,
+  setRegistration: (registration) => set({ registration }),
 }))

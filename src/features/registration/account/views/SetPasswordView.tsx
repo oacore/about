@@ -34,7 +34,7 @@ const SetPasswordView = ({ content }: SetPasswordViewProps) => {
   const router = useRouter()
   const token = useVerificationToken()
   const { status, setStatus } = useEmailVerification(token)
-  const email = useAccountRegistrationStore((state) => state.email)
+  const email = useAccountRegistrationStore((state) => state.registration?.email)
   const [form] = Form.useForm<SetPasswordInput>()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [hasRequestFailed, setHasRequestFailed] = useState(false)
