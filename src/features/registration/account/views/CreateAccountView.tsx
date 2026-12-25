@@ -9,7 +9,7 @@ import CountrySelect from '@components/pages/components/modal/registration/count
 import OrganisationInput from '@components/pages/components/modal/registration/institution-select'
 import type { Country } from '@features/registration/types'
 import {
-  getRegistrationErrors,
+  getFieldErrors,
   registerAccount,
   type AccountRegistrationInput,
 } from '@services/accounts'
@@ -63,16 +63,15 @@ const CreateAccountView = ({ content, countries }: CreateAccountViewProps) => {
   const { consents } = createAccount
 
   const showErrors = (error: unknown) => {
-    const errors = getRegistrationErrors(error)
-    const invalidFields = API_FIELDS.filter((name) => errors[name])
+    const invalidFields = getFieldErrors(error, API_FIELDS)
 
     if (!invalidFields.length) {
       setHasRequestFailed(true)
       return
     }
 
-    form.setFields(invalidFields.map((name) => ({ name, errors: [errors[name] ?? ''] })))
-    form.scrollToField(invalidFields[0], { block: 'center' })
+    form.setFields(invalidFields)
+    form.scrollToField(invalidFields[0].name, { block: 'center' })
   }
 
   const handleSubmit = async ({ organisation: _organisation, ...values }: CreateAccountValues) => {

@@ -62,6 +62,9 @@ export type SetPasswordContent = {
   verified: string
   description: string
   hint: string
+  expiredMessage: string
+  errorMessage: string
+  startAgain: string
   submit: string
 }
 
@@ -70,6 +73,8 @@ export type SignInContent = {
   title: string
   description: string
   forgotPassword: string
+  invalidMessage: string
+  errorMessage: string
   submit: string
   hint: string
 }

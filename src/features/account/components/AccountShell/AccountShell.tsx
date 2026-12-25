@@ -13,6 +13,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, type ReactNode } from 'react'
 
+import { ACCOUNT_ROUTES } from '@features/registration/account/routes'
+import { signOutOfAccount } from '@services/accounts'
+
 import { useAccountHref } from '../../hooks/useAccountHref'
 import { ACCOUNT_AREA_ROUTES } from '../../routes'
 import type { Account, WorkspaceContent } from '../../types'
@@ -64,6 +67,11 @@ const AccountShell = ({ account, content, children }: AccountShellProps) => {
     setIsAccountMenuOpen((isOpen) => !isOpen)
   }
 
+  const handleSignOut = () => {
+    signOutOfAccount()
+    window.location.replace(ACCOUNT_ROUTES.signIn)
+  }
+
   const renderNavLink = (item: NavItem) => (
     <li key={item.key}>
       <Link
@@ -99,8 +107,7 @@ const AccountShell = ({ account, content, children }: AccountShellProps) => {
           </Link>
           <span>{account.name}</span>
           <span aria-hidden="true">|</span>
-          {/* UI only: sign out is not wired yet */}
-          <button className={styles.signOut} type="button">
+          <button className={styles.signOut} onClick={handleSignOut} type="button">
             {appBar.signOut}
           </button>
         </div>
