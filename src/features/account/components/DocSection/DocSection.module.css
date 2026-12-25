@@ -1,0 +1,130 @@
+/* Keeps the heading clear of the sticky app bar when jumping from "On this page" */
+.anchor {
+  scroll-margin-top: 72px;
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  margin: 0 0 16px;
+  color: var(--color-text-secondary, #212121);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.number {
+  color: var(--color-primary, #b75400);
+  font-size: var(--font-size-md, 14px);
+  font-weight: 500;
+}
+
+.blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Grid/flex children must be allowed to shrink so long code lines scroll inside their box */
+.blocks > * {
+  min-width: 0;
+}
+
+.stepBlock {
+  margin-top: 4px;
+}
+
+.stepBlock + .textBlock {
+  margin-top: -8px;
+}
+
+.text,
+.text p {
+  color: var(--color-text-secondary, #212121);
+  font-size: var(--font-size-lg, 16px);
+  line-height: 22px;
+}
+
+.step {
+  margin: 0;
+  color: var(--color-text-secondary, #212121);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+/* ---------- code and note boxes ---------- */
+
+.box,
+.note {
+  margin: 0;
+  padding: 16px;
+  background: #fafafa;
+  border: 1px solid var(--color-border, #e0e0e0);
+  border-radius: var(--border-radius-xs, 2px);
+}
+
+.codeLabel {
+  margin-bottom: 8px;
+  color: var(--color-text-primary, #616161);
+  font-size: var(--font-size-md, 14px);
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.code {
+  margin: 0;
+  overflow-x: auto;
+  color: var(--color-text-secondary, #212121);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.code code,
+.fieldName {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.note {
+  display: flex;
+  gap: 14px;
+}
+
+.note .noteIcon {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin-top: 4px;
+  color: var(--color-text-secondary, #212121);
+  font-size: 20px;
+}
+
+/* ---------- field descriptions ---------- */
+
+.fields :global(.ant-table) {
+  border: 1px solid var(--color-border, #e0e0e0);
+  border-radius: var(--border-radius-sm, 4px);
+}
+
+.fields.fields:global(.ant-table-wrapper) :global(.ant-table-thead > tr > th) {
+  padding: 12px;
+  font-size: var(--font-size-md, 14px);
+  font-weight: 500;
+  background: #fafafa;
+}
+
+.fields:global(.ant-table-wrapper) :global(.ant-table-tbody > tr > td) {
+  padding: 12px;
+  vertical-align: top;
+}
+
+.fieldName {
+  font-size: 13px;
+}
+
+.fieldText,
+.fieldText p {
+  color: var(--color-text-secondary, #212121);
+  font-size: var(--font-size-md, 14px);
+  line-height: 18px;
+}

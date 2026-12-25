@@ -1,0 +1,106 @@
+.releases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.release {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--color-border, #e0e0e0);
+  border-radius: var(--border-radius-sm, 4px);
+}
+
+.releaseHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.month {
+  color: var(--color-text-primary, #616161);
+  font-size: var(--font-size-sm, 12px);
+}
+
+.releaseName {
+  margin: 8px 0 0;
+  color: var(--color-text-secondary, #212121);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+}
+
+.sizes {
+  margin: 0;
+  padding: 0;
+  color: var(--color-text-secondary, #212121);
+  font-size: var(--font-size-lg, 16px);
+  line-height: 25px;
+  list-style: none;
+}
+
+.sizeValue {
+  color: var(--color-primary, #b75400);
+}
+
+.releaseText {
+  color: var(--color-text-primary, #616161);
+  font-size: var(--font-size-lg, 16px);
+}
+
+.releaseAction:global(.ant-btn) {
+  margin-top: 8px;
+}
+
+.archivedHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.archivedTitle {
+  margin: 0;
+  color: var(--color-text-secondary, #212121);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+}
+
+.table :global(.ant-table) {
+  border: 1px solid var(--color-border, #e0e0e0);
+  border-radius: var(--border-radius-sm, 4px);
+}
+
+.table.table:global(.ant-table-wrapper) :global(.ant-table-thead > tr > th) {
+  color: var(--color-text-primary, #616161);
+  font-size: var(--font-size-sm, 12px);
+  font-weight: 400;
+  text-transform: uppercase;
+  background: #fafafa;
+}
+
+.table:global(.ant-table-wrapper) :global(.ant-table-tbody > tr > td) {
+  padding: 12px 16px;
+  color: var(--color-text-secondary, #212121);
+  font-size: var(--font-size-md, 14px);
+}
+
+.table:global(.ant-table-wrapper) :global(.ant-table-tbody > tr > td:nth-child(n + 2)) {
+  color: var(--color-text-primary, #616161);
+  font-size: var(--font-size-sm, 12px);
+}
+
+.available {
+  color: var(--success-dark, #5a9216);
+}
+
+.table:global(.ant-table-wrapper) :global(.ant-btn.ant-btn-text) {
+  color: var(--color-text-primary, #616161);
+}

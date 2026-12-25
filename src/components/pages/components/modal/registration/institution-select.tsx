@@ -22,6 +22,7 @@ type OrganisationOption = {
 
 type OrganisationInputProps = {
   id?: string
+  placeholder?: string
   value?: string
   onChange?: (value: string) => void
 }
@@ -61,7 +62,14 @@ const fetchOrganisations = async (query: string): Promise<OrganisationOption[]> 
   })
 }
 
-const OrganisationInput = ({ id, value, onChange }: OrganisationInputProps) => {
+const DEFAULT_PLACEHOLDER = 'Full name of your institution, e.g ‘The Open University’'
+
+const OrganisationInput = ({
+  id,
+  placeholder = DEFAULT_PLACEHOLDER,
+  value,
+  onChange,
+}: OrganisationInputProps) => {
   const [options, setOptions] = useState<OrganisationOption[]>([])
   const requestIdRef = useRef(0)
 
@@ -104,7 +112,7 @@ const OrganisationInput = ({ id, value, onChange }: OrganisationInputProps) => {
       id={id}
       onChange={handleChange}
       options={query.length < 2 ? [] : options}
-      placeholder="Full name of your institution, e.g ‘The Open University’"
+      placeholder={placeholder}
       value={value}
     />
   )

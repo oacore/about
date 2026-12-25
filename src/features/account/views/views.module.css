@@ -1,0 +1,89 @@
+/* Layout pieces shared by the account views */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.panelTitle {
+  margin: 0 0 16px;
+  color: var(--color-text-secondary, #212121);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.panelTitleSmall {
+  margin: 0 0 12px;
+  color: var(--color-text-secondary, #212121);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.panelText {
+  margin-bottom: 16px;
+  color: var(--color-text-secondary, #212121);
+  font-size: var(--font-size-lg, 16px);
+  line-height: 24px;
+}
+
+.panelTextMuted {
+  margin-bottom: 12px;
+  color: var(--color-text-primary, #616161);
+  font-size: var(--font-size-md, 14px);
+  line-height: 20px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.planGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.linkButton:global(.ant-btn) {
+  align-self: flex-start;
+  padding-inline: 16px;
+  font-weight: 500;
+}
+
+.details,
+.details p,
+.details li {
+  color: var(--color-text-secondary, #212121);
+  font-size: var(--font-size-md, 14px);
+  line-height: 20px;
+}
+
+.details p + p,
+.details ul + p {
+  margin-top: 16px;
+}
+
+.details ul {
+  margin: 16px 0 0;
+  padding-left: 20px;
+}
+
+.stack .details a {
+  color: var(--color-text-secondary, #212121);
+  text-decoration: underline;
+}
+
+.empty {
+  padding: 24px;
+}
+
+@media (max-width: 768px) {
+  .empty {
+    padding: 0;
+  }
+}

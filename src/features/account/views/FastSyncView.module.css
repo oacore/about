@@ -1,0 +1,104 @@
+/* ---------- SAS token ---------- */
+
+.token {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: #fafafa;
+  border: 1px solid var(--color-border, #e0e0e0);
+  border-radius: var(--border-radius-sm, 4px);
+}
+
+.tokenTitle {
+  margin: 0;
+  color: var(--color-text-secondary, #212121);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+}
+
+.tokenValue {
+  color: var(--color-text-primary, #616161);
+  font-size: var(--font-size-sm, 12px);
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- documentation ---------- */
+
+.docsTitle {
+  margin: 24px 0;
+  color: var(--color-text-secondary, #212121);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 42px;
+}
+
+.docs {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.toc {
+  position: sticky;
+  top: 80px;
+}
+
+.tocTitle {
+  margin: 0 0 12px;
+  color: var(--color-text-secondary, #212121);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.tocList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tocLink {
+  display: flex;
+  gap: 16px;
+  color: var(--color-text-secondary, #212121);
+  font-size: var(--font-size-md, 14px);
+  line-height: 18px;
+  text-decoration: none;
+}
+
+.tocNumber {
+  flex: 0 0 18px;
+  color: var(--color-primary, #b75400);
+  font-weight: 500;
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (max-width: 1200px) {
+  .docs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toc {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .docsTitle {
+    font-size: 26px;
+    line-height: 32px;
+  }
+}

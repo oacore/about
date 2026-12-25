@@ -1,0 +1,194 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #fafafa;
+}
+
+/* ---------- app bar ---------- */
+
+.appBar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 56px;
+  padding: 0 24px 0 16px;
+  background: #fafafa;
+  box-shadow: var(--elevation-02);
+}
+
+.brand,
+.brand:hover,
+.brand:active {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-secondary, #212121);
+  font-size: var(--font-size-lg, 16px);
+  text-decoration: none;
+}
+
+.userMenu {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-secondary, #212121);
+  font-size: var(--font-size-lg, 16px);
+}
+
+.settingsLink,
+.settingsLink:hover {
+  display: inline-flex;
+  margin-right: 16px;
+  color: var(--color-text-primary, #616161);
+  font-size: 22px;
+}
+
+.signOut {
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.signOut:hover,
+.signOut:focus-visible {
+  color: var(--color-primary, #b75400);
+}
+
+/* ---------- sidebar ---------- */
+
+.body {
+  display: flex;
+  flex: 1 1 auto;
+}
+
+.sidebar {
+  flex: 0 0 220px;
+  padding: 28px 16px;
+  background: var(--color-bg-container, #fff);
+}
+
+.navList {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 8px;
+  color: var(--color-text-primary, #616161);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-radius: var(--border-radius-xs, 2px);
+  cursor: pointer;
+}
+
+.navLink:hover {
+  color: var(--color-primary, #b75400);
+}
+
+.navLinkNested {
+  padding-left: 36px;
+}
+
+.navLinkNested.navLinkActive {
+  justify-content: center;
+  padding-left: 8px;
+}
+
+.navLinkActive,
+.navLinkActive:hover {
+  color: var(--color-text-white, #fff);
+  background: var(--color-primary, #b75400);
+}
+
+.navIcon {
+  display: inline-flex;
+  color: var(--color-text-primary, #616161);
+  font-size: 18px;
+}
+
+.navLinkActive .navIcon {
+  color: var(--color-text-white, #fff);
+}
+
+.chevron {
+  margin-left: auto;
+  font-size: 12px;
+  transform: rotate(-90deg);
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: none;
+}
+
+/* ---------- content ---------- */
+
+.main {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 40px 48px 64px;
+}
+
+@media (max-width: 992px) {
+  .body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    flex: 0 0 auto;
+    padding: 16px;
+  }
+
+  .navList {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .navLinkNested {
+    padding-left: 8px;
+  }
+
+  .main {
+    padding: 24px 16px 48px;
+  }
+}
+
+@media (max-width: 480px) {
+  .appBar {
+    padding: 0 12px;
+  }
+
+  .brand,
+  .userMenu {
+    font-size: var(--font-size-md, 14px);
+  }
+
+  .settingsLink {
+    margin-right: 8px;
+  }
+}

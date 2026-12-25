@@ -1,0 +1,102 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intro,
+.intro p,
+.boxText,
+.boxText p,
+.consentText,
+.consentText p {
+  color: var(--color-text-primary, #616161);
+  font-size: var(--font-size-lg, 16px);
+  line-height: 24px;
+}
+
+.intro {
+  padding: 0 16px;
+}
+
+.intro ul {
+  margin: 8px 0 16px;
+  padding-left: 22px;
+}
+
+.box {
+  margin-bottom: 16px;
+  padding: 16px;
+  background: #f4f4f4;
+  border-radius: var(--border-radius-xs, 2px);
+}
+
+.boxHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.boxTitle {
+  margin: 0;
+  color: var(--color-text-primary, #616161);
+  font-size: var(--font-size-lg, 16px);
+  font-weight: 700;
+}
+
+.boxIcon {
+  color: var(--color-text-primary, #616161);
+  font-size: 20px;
+}
+
+.boxText p + p {
+  margin-top: 12px;
+}
+
+.form .intro a,
+.form .boxText a,
+.form .consentText a {
+  text-decoration: underline;
+}
+
+.boxText strong {
+  color: var(--color-text-secondary, #212121);
+}
+
+.form .consent:global(.ant-form-item) {
+  margin: 0 16px 8px;
+}
+
+.form .consent :global(.ant-checkbox-wrapper) {
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.form .consent :global(.ant-checkbox-wrapper .ant-checkbox) {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.form .consent :global(.ant-checkbox .ant-checkbox-inner) {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-text-primary, #616161);
+}
+
+.form .consent :global(.ant-checkbox.ant-checkbox-checked .ant-checkbox-inner) {
+  border-color: var(--color-primary, #b75400);
+}
+
+.form :global(.ant-form-item .ant-form-item-extra) {
+  padding: 4px 16px 0;
+  color: var(--color-text-primary, #616161);
+  font-size: var(--font-size-lg, 16px);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 8px;
+}
